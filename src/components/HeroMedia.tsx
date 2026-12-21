@@ -30,7 +30,7 @@ const CROSSFADE_MS = 1400
  * into /public/hero and pass them in via the `slides` prop to activate it —
  * see the HERO_SLIDES placeholder in page.tsx for the exact shape.
  */
-export default function HeroMedia({ slides }: { slides: HeroSlide[] }) {
+export default function HeroMedia({ slides, tone = 'light' }: { slides: HeroSlide[]; tone?: 'light' | 'dark' }) {
   const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -52,7 +52,7 @@ export default function HeroMedia({ slides }: { slides: HeroSlide[] }) {
   }, [index, slides, reduceMotion, current])
 
   return (
-    <div className="absolute inset-0 bg-white overflow-hidden">
+    <div className={`absolute inset-0 overflow-hidden ${tone === 'dark' ? 'bg-[#0A0C11]' : 'bg-white'}`}>
       {slides.length === 0 ? (
         <div
           className="absolute inset-0"
@@ -112,20 +112,29 @@ export default function HeroMedia({ slides }: { slides: HeroSlide[] }) {
           (not a dark one) — it washes video/photos toward white so dark
           text stays readable, the same job a dark scrim did for light text
           on the old dark theme. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.78) 55%, rgba(255,255,255,0.92) 100%)',
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 60% at 50% 20%, rgba(57,87,128,0.07) 0%, transparent 70%)',
-        }}
-      />
+      {tone === 'dark' ? (
+        <>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(10,12,17,0.55) 0%, rgba(10,12,17,0.35) 35%, rgba(10,12,17,0.82) 80%, #0A0C11 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(10,12,17,0.7) 0%, rgba(10,12,17,0) 65%)' }} />
+        </>
+      ) : (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.78) 55%, rgba(255,255,255,0.92) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 70% 60% at 50% 20%, rgba(57,87,128,0.07) 0%, transparent 70%)',
+            }}
+          />
+        </>
+      )}
     </div>
   )
 }

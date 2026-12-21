@@ -25,44 +25,47 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border mt-auto">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 py-12">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 pb-8">
-          <div className="flex items-center gap-3">
-            <Image src="/dlbc-logo.png" alt="Deeper Life Youth Choir Makurdi" width={32} height={32} className="h-8 w-8 object-contain" />
+    <footer className="mt-auto bg-[#0A0C11] text-white overflow-hidden">
+      <div className="px-6 sm:px-10 pt-16 sm:pt-20 pb-10">
+       <div className="max-w-6xl mx-auto">
+        <div className="grid gap-10 sm:grid-cols-[1.2fr_1fr_1fr] border-t border-white/10 pt-12">
+          <div className="flex items-start gap-3">
+            <Image src="/dlbc-logo.png" alt="Deeper Life Youth Choir Makurdi" width={36} height={36} className="h-9 w-9 object-contain" />
             <div>
-              <p className="font-display text-[15px] text-ink mb-1">DLBC Youth Choir</p>
-              <p className="text-[13px] text-ink-dim">Makurdi, Benue State, Nigeria</p>
+              <p className="font-display text-[15px] mb-1">DLBC Youth Choir</p>
+              <p className="text-[13px] text-white/50">Makurdi, Benue State, Nigeria</p>
             </div>
           </div>
-          <ul className="flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-2">
+          <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-6 gap-y-2.5 content-start">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-[13px] text-ink-muted hover:text-blue transition-colors">
+                <Link href={l.href} className="text-[14px] text-white/60 hover:text-white transition-colors">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <ul className="flex gap-4">
+          <ul className="flex flex-wrap gap-3 content-start">
             {SOCIALS.map(({ label, href, Icon }) => (
               <li key={label}>
                 <a
                   href={href}
                   aria-label={label}
                   title={label}
-                  className="w-8 h-8 flex items-center justify-center rounded-full border border-border text-ink-dim hover:text-blue hover:border-blue-dim transition-colors"
+                  className="w-10 h-10 flex items-center justify-center rounded-full border border-white/15 text-white/60 hover:text-white hover:border-white/50 transition-colors"
                 >
-                  <Icon size={15} />
+                  <Icon size={16} />
                 </a>
               </li>
             ))}
           </ul>
         </div>
-        <div className="border-t border-border pt-6 flex flex-col sm:flex-row justify-between gap-2 text-[12px] text-ink-dim">
+
+        <div className="mt-12 flex flex-col sm:flex-row justify-between gap-2 text-[12px] text-white/35">
           <p>&copy; {new Date().getFullYear()} DLBC Makurdi Youth Choir. All rights reserved.</p>
-          <p>Built by <span className="text-ink-muted">Black Sheep Co.</span></p>
+          <p>Built by <span className="text-white/55">Black Sheep Co.</span></p>
         </div>
+       </div>
       </div>
     </footer>
   )

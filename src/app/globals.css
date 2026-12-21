@@ -47,9 +47,9 @@ body {
      the previous version declared them in :root, which Tailwind v4 never
      scans for theme tokens, so those classes were silently no-ops and every
      heading was rendering in the browser's default serif/sans fallback. */
-  --font-display: var(--font-fraunces);
-  --font-accent: var(--font-instrument-serif);
-  --font-body: var(--font-manrope);
+  --font-display: var(--font-bricolage);
+  --font-accent: var(--font-dm-serif);
+  --font-body: var(--font-jakarta);
 }
 
 /* Slow, subtle drift used by HeroMedia's photo-slideshow slides — never
@@ -57,4 +57,14 @@ body {
 @keyframes heroKenBurns {
   from { transform: scale(1); }
   to { transform: scale(1.08); }
+}
+
+/* Slow scrolling word strip on the home page. Paused for reduced motion. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 38s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }

@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Serif, Manrope } from "next/font/google";
+import { Bricolage_Grotesque, DM_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Headings: a bold, characterful grotesque. Accent words: an italic display serif. Body: a clean geometric sans.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const dmSerif = DM_Serif_Display({
+  variable: "--font-dm-serif",
   subsets: ["latin"],
   weight: ["400"],
   style: ["normal", "italic"],
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const DESCRIPTION =
@@ -68,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrumentSerif.variable} ${manrope.variable} h-full`}
+      className={`${bricolage.variable} ${dmSerif.variable} ${jakarta.variable} h-full`}
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">{children}</body>
     </html>
