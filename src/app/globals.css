@@ -19,9 +19,12 @@
 
 html {
   scroll-behavior: smooth;
+  /* Slide-in animations start a few pixels off-screen: clip them so the page never scrolls sideways. */
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background: var(--color-white);
   color: var(--color-ink);
   font-family: var(--font-body), system-ui, sans-serif;

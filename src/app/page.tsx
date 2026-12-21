@@ -43,7 +43,7 @@ export default function HomePage() {
   return (
     <>
       <Nav />
-      <main className="flex-1 bg-[#0A0C11] text-white">
+      <main className="flex-1 bg-[#0A0C11] text-white overflow-x-clip">
 
         {/* ── HERO ── */}
         <section className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden">
