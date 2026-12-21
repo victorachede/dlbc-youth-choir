@@ -4,14 +4,14 @@ import { useTransition } from 'react'
 import { Trash2, Loader2 } from 'lucide-react'
 import { deleteMaterial } from '@/app/admin/actions'
 
-export default function DeleteButton({ id, filePath }: { id: string; filePath: string }) {
+export default function DeleteButton({ id }: { id: string }) {
   const [pending, startTransition] = useTransition()
 
   return (
     <button
       onClick={() => {
         if (!confirm('Delete this material? This cannot be undone.')) return
-        startTransition(() => deleteMaterial(id, filePath))
+        startTransition(() => deleteMaterial(id))
       }}
       disabled={pending}
       aria-label="Delete material"

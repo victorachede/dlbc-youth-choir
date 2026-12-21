@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/admin-auth'
 import { signOut } from '../actions'
 import AdminTabs from '@/components/admin/AdminTabs'
 
@@ -10,23 +9,7 @@ export const metadata: Metadata = {
 }
 
 export default async function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/admin/login')
-
-  // Being signed in to the shared Supabase project isn't enough — this
-  // project also serves an unrelated app (ASKTC), so anyone with an ASKTC
-  // account is still "authenticated". Only choir_admins actually get in.
-  const { data: admin } = await supabase
-    .from('choir_admins')
-    .select('user_id')
-    .eq('user_id', user.id)
-    .maybeSingle()
-
-  if (!admin) {
-    await supabase.auth.signOut()
-    redirect('/admin/login')
-  }
+  await requireAdmin()
 
   return (
     <div className="min-h-screen bg-surface">

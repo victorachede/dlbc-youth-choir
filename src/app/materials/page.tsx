@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
-import { createClient } from '@/lib/supabase/server'
+import { getDb } from '@/lib/db'
 import { FileText, Music, Download } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -19,14 +19,14 @@ type Material = {
   created_at: string
 }
 
-export default async function MaterialsPage() {
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('choir_materials')
-    .select('id, title, category, file_url, created_at')
-    .order('created_at', { ascending: false })
+export const dynamic = 'force-dynamic'
 
-  const materials = (data ?? []) as Material[]
+export default async function MaterialsPage() {
+  const db = getDb()
+  const rows = db
+    ? ((await db`select id, title, category, created_at from materials order by created_at desc`) as Omit<Material, 'file_url'>[])
+    : []
+  const materials: Material[] = rows.map((m) => ({ ...m, file_url: `/materials/file/${m.id}` }))
   const sheetMusic = materials.filter((m) => m.category === 'sheet_music')
   const audioTracks = materials.filter((m) => m.category === 'audio')
 

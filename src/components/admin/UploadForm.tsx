@@ -33,7 +33,7 @@ export default function UploadForm() {
           ].map((c) => (
             <label
               key={c.value}
-              className="flex-1 flex items-center justify-center gap-2 border border-border rounded-sm px-3 py-2.5 text-[13px] text-ink-muted cursor-pointer has-[:checked]:bg-blue has-[:checked]:border-blue has-[:checked]:text-white transition-colors"
+              className="flex-1 flex items-center justify-center gap-2 border border-border rounded-sm px-3 py-2.5 text-[13px] text-ink-muted cursor-pointer has-[:checked]:bg-red has-[:checked]:border-red has-[:checked]:text-white transition-colors"
             >
               <input type="radio" name="category" value={c.value} required defaultChecked={c.value === 'audio'} className="sr-only" />
               {c.label}
@@ -43,7 +43,7 @@ export default function UploadForm() {
       </div>
 
       <div>
-        <label className="block text-[12px] tracking-wide text-ink-muted mb-2">File</label>
+        <label className="block text-[12px] tracking-wide text-ink-muted mb-2">File (PDF or audio, up to 3 MB)</label>
         <input
           required
           type="file"
