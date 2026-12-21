@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
+import { getUpcomingEvents, eventParts } from '@/lib/db'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Events',
@@ -9,16 +12,10 @@ export const metadata: Metadata = {
     'Upcoming services, rehearsals, and concerts from the DLBC Youth Choir Makurdi — see what\'s next and where to be.',
 }
 
-const EVENTS = [
-  { day: '18', month: 'May', name: 'Sunday Worship Service', location: 'DLBC Makurdi Main Auditorium', time: '8:00 AM' },
-  { day: '01', month: 'Jun', name: 'Youth Convention Choir Night', location: 'DLBC Makurdi Main Auditorium', time: '6:00 PM' },
-  { day: '15', month: 'Jun', name: 'Choir Rehearsal & Fellowship', location: 'DLBC Youth Hall', time: '4:00 PM' },
-  { day: '29', month: 'Jun', name: 'Sunday Worship Service', location: 'DLBC Makurdi Main Auditorium', time: '8:00 AM' },
-  { day: '13', month: 'Jul', name: 'Mid-Year Thanksgiving Concert', location: 'DLBC Makurdi Main Auditorium', time: '5:00 PM' },
-]
 
-export default function EventsPage() {
-  const [next, ...rest] = EVENTS
+export default async function EventsPage() {
+  const events = (await getUpcomingEvents(30)).map((e) => ({ ...e, ...eventParts(e.starts_at) }))
+  const [next, ...rest] = events
 
   return (
     <>
@@ -39,7 +36,10 @@ export default function EventsPage() {
               </h1>
             </Reveal>
 
-            <Reveal delay={0.1}>
+            {!next && (
+              <p className="text-ink-muted text-[15px]">No events on the calendar right now. New dates are on the way, check back soon.</p>
+            )}
+            {next && <Reveal delay={0.1}>
               <div className="inline-flex items-center gap-6 sm:gap-8 border border-blue rounded-sm px-6 sm:px-10 py-6 sm:py-8 bg-blue-faint">
                 <div className="text-center shrink-0">
                   <span className="font-display text-4xl sm:text-5xl text-blue block leading-none">{next.day}</span>
@@ -51,19 +51,19 @@ export default function EventsPage() {
                   <p className="text-[13px] text-ink-muted">{next.location} &middot; {next.time}</p>
                 </div>
               </div>
-            </Reveal>
+            </Reveal>}
           </div>
         </section>
 
         <div className="max-w-3xl mx-auto px-6 sm:px-10 pb-24 pt-16">
 
-          <Reveal>
+          {rest.length > 0 && <Reveal>
             <p className="text-[11px] tracking-[0.2em] uppercase text-ink-dim mb-6">Also Coming Up</p>
-          </Reveal>
+          </Reveal>}
 
           <div className="flex flex-col gap-3">
             {rest.map((event, i) => (
-              <Reveal key={`${event.name}-${i}`} delay={i * 0.05}>
+              <Reveal key={event.id} delay={i * 0.05}>
                 <div className="flex items-center gap-6 border border-border rounded-sm px-6 py-6 hover:border-blue-dim transition-colors">
                   <div className="text-center shrink-0 border-r border-border pr-6">
                     <span className="font-display text-2xl text-blue block leading-none">{event.day}</span>

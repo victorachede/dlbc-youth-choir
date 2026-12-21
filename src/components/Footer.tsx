@@ -63,7 +63,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col sm:flex-row justify-between gap-2 text-[12px] text-white/35">
           <p>&copy; {new Date().getFullYear()} DLBC Makurdi Youth Choir. All rights reserved.</p>
-          <p>Built by <span className="text-white/55">Black Sheep Co.</span></p>
+          <p>Contact: <a href="mailto:victorachede@gmail.com" className="text-white/55 hover:text-white transition-colors">victorachede@gmail.com</a></p>
         </div>
        </div>
       </div>

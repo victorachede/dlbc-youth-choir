@@ -6,6 +6,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
 import { Check, Loader2 } from 'lucide-react'
+import { submitApplication } from './actions'
 
 const VOICE_PARTS = ['Soprano', 'Alto', 'Tenor', 'Bass', 'Not sure yet']
 const BRANCHES = ['Makurdi', 'Guma', 'Konshisha', 'Wannune', 'Oju', 'Otukpo']
@@ -20,6 +21,8 @@ export default function JoinForm() {
   const [submitted, setSubmitted] = useState(false)
   const [voicePartError, setVoicePartError] = useState(false)
   const [branchError, setBranchError] = useState(false)
+  const [website, setWebsite] = useState('')
+  const [error, setError] = useState('')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -32,10 +35,13 @@ export default function JoinForm() {
       return
     }
     setSubmitting(true)
-    // TODO: wire this up to a real API route once a database/backend exists
-    // for this site (currently no API route — submissions go nowhere yet).
-    await new Promise((r) => setTimeout(r, 800))
+    setError('')
+    const res = await submitApplication({ ...form, website })
     setSubmitting(false)
+    if (!res.ok) {
+      setError(res.error ?? 'Something went wrong.')
+      return
+    }
     setSubmitted(true)
   }
 
@@ -84,6 +90,7 @@ export default function JoinForm() {
 
           <Reveal delay={0.15}>
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <div>
                 <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Full Name</label>
                 <input

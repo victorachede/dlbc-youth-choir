@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { signOut } from '../actions'
+import AdminTabs from '@/components/admin/AdminTabs'
 
 export const metadata: Metadata = {
   title: 'Admin',
@@ -35,7 +36,8 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
           <button className="text-[13px] text-ink-muted hover:text-ink transition-colors">Sign Out</button>
         </form>
       </header>
-      <main className="max-w-3xl mx-auto px-6 py-12">{children}</main>
+      <AdminTabs />
+      <main className="max-w-4xl mx-auto px-6 py-10">{children}</main>
     </div>
   )
 }

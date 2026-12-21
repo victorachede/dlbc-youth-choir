@@ -1,3 +1,4 @@
+import { getUpcomingEvents, eventParts } from '@/lib/db'
 import Link from 'next/link'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
@@ -31,15 +32,13 @@ const TRACKS = [
   { title: 'We Worship You', meta: 'Christmas Concert — 2025' },
 ]
 
-const EVENTS = [
-  { day: '18', month: 'May', name: 'Sunday Worship Service', location: 'DLBC Makurdi Main Auditorium', time: '8:00 AM' },
-  { day: '01', month: 'Jun', name: 'Youth Convention Choir Night', location: 'DLBC Makurdi Main Auditorium', time: '6:00 PM' },
-  { day: '15', month: 'Jun', name: 'Choir Rehearsal & Fellowship', location: 'DLBC Youth Hall', time: '4:00 PM' },
-]
 
 const eyebrow = 'font-display text-[11px] tracking-[0.28em] uppercase'
 
-export default function HomePage() {
+export const revalidate = 60
+
+export default async function HomePage() {
+  const events = (await getUpcomingEvents(3)).map((e) => ({ ...e, ...eventParts(e.starts_at) }))
   return (
     <>
       <Nav />
@@ -254,8 +253,11 @@ export default function HomePage() {
               </Reveal>
             </div>
             <div className="grid gap-3 sm:gap-4">
-              {EVENTS.map((e, i) => (
-                <Reveal key={e.name} delay={i * 0.06}>
+              {events.length === 0 && (
+                <p className="text-[14px] text-white/50">New dates are on the way. Check back soon.</p>
+              )}
+              {events.map((e, i) => (
+                <Reveal key={e.id} delay={i * 0.06}>
                   <div className="flex items-center gap-5 sm:gap-8 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 px-5 sm:px-8 py-5 sm:py-6">
                     <div className="text-center shrink-0 w-14">
                       <span className="font-display font-semibold text-[2rem] leading-none block">{e.day}</span>
