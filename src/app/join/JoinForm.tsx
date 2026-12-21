@@ -69,7 +69,7 @@ export default function JoinForm() {
         <div className="max-w-xl mx-auto px-6 sm:px-10 pb-24">
 
           <Reveal>
-            <p className="font-display text-[11px] tracking-[0.25em] uppercase text-blue mb-4 text-center">Be Part of It</p>
+            <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4 text-center">Be Part of It</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h1 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-4 text-center">
@@ -130,7 +130,7 @@ export default function JoinForm() {
                         onClick={() => { setForm({ ...form, branch: b }); setBranchError(false) }}
                         className={`px-4 py-2.5 rounded-full text-[13px] border transition-colors ${
                           active
-                            ? 'bg-blue border-blue text-white'
+                            ? 'bg-red border-red text-white'
                             : 'bg-surface border-border text-ink-muted hover:border-blue-dim'
                         }`}
                       >
@@ -158,7 +158,7 @@ export default function JoinForm() {
                         onClick={() => { setForm({ ...form, voicePart: v }); setVoicePartError(false) }}
                         className={`px-4 py-2.5 rounded-full text-[13px] border transition-colors ${
                           active
-                            ? 'bg-blue border-blue text-white'
+                            ? 'bg-red border-red text-white'
                             : 'bg-surface border-border text-ink-muted hover:border-blue-dim'
                         }`}
                       >
@@ -195,7 +195,7 @@ export default function JoinForm() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2 bg-blue text-white text-[13px] tracking-wide font-medium px-6 py-3.5 rounded-sm hover:bg-blue/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                className="mt-2 bg-red text-white text-[13px] tracking-wide font-medium px-6 py-3.5 rounded-sm hover:brightness-110 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>

@@ -37,7 +37,7 @@ export default function PhotoTile({
         priority={priority}
       />
       {caption && (
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent pt-12 pb-3 px-3.5">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pt-12 pb-3 px-3.5">
           <span className="font-accent italic font-light text-white text-[13px] sm:text-[14px] leading-tight">
             {caption}
           </span>

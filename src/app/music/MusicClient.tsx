@@ -30,13 +30,13 @@ export default function MusicClient() {
       <main className="flex-1">
 
         {/* ── HERO — solid brand block + waveform motif, the featured track ── */}
-        <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-blue relative overflow-hidden">
+        <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-surface relative overflow-hidden">
           <div className="max-w-5xl mx-auto px-6 sm:px-10 text-center relative z-10">
             <Reveal>
-              <p className="font-display text-[11px] tracking-[0.25em] uppercase text-white/60 mb-4">Our Sound</p>
+              <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">Our Sound</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl text-white mb-4">
+              <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-white mb-4">
                 Music
               </h1>
             </Reveal>
@@ -60,7 +60,7 @@ export default function MusicClient() {
 
             <Reveal delay={0.2}>
               <p className="text-white/50 text-[11px] tracking-[0.2em] uppercase mb-2">Now Featured</p>
-              <p className="font-accent italic font-light text-2xl sm:text-3xl text-white">{featured.title}</p>
+              <p className="font-accent italic font-normal text-2xl sm:text-3xl text-white">{featured.title}</p>
               <p className="text-white/60 text-[13px] mt-1">{featured.meta}</p>
             </Reveal>
           </div>

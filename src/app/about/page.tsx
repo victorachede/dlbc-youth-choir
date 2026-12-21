@@ -54,11 +54,11 @@ export default function AboutPage() {
           <div className="max-w-5xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
               <Reveal>
-                <p className="font-display text-[11px] tracking-[0.25em] uppercase text-blue mb-4">Who We Are</p>
+                <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">Who We Are</p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl text-ink mb-8 leading-tight">
-                  More Than Music.<br /><em className="font-accent italic font-light text-blue">A Ministry.</em>
+                <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-8 leading-tight">
+                  More Than Music.<br /><em className="font-accent italic font-normal text-blue">A Ministry.</em>
                 </h1>
               </Reveal>
               <Reveal delay={0.1}>
@@ -121,7 +121,7 @@ export default function AboutPage() {
             </Reveal>
             <div>
               <Reveal>
-                <h3 className="font-accent italic font-light text-2xl sm:text-3xl text-ink mb-7 leading-snug">
+                <h3 className="font-accent italic font-normal text-2xl sm:text-3xl text-ink mb-7 leading-snug">
                   Born from a hunger<br />the world couldn&apos;t satisfy.
                 </h3>
               </Reveal>
@@ -152,7 +152,7 @@ export default function AboutPage() {
           {/* ── VALUES ── */}
           <div className="mb-24">
             <Reveal>
-              <p className="font-display text-[11px] tracking-[0.25em] uppercase text-blue mb-4 text-center">What Drives Us</p>
+              <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4 text-center">What Drives Us</p>
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-14 text-center">Our Core Values</h2>
@@ -176,7 +176,7 @@ export default function AboutPage() {
           <Reveal>
             <div className="text-center py-16 border-y border-border mb-24">
               <span className="font-accent text-5xl text-blue/30 block mb-2">&ldquo;</span>
-              <p className="font-accent italic font-light text-xl sm:text-2xl text-ink max-w-2xl mx-auto leading-snug mb-5">
+              <p className="font-accent italic font-normal text-xl sm:text-2xl text-ink max-w-2xl mx-auto leading-snug mb-5">
                 Music is not what we do on Sundays. It is who we are every day —
                 people whose lives are a continuous act of worship.
               </p>
@@ -187,7 +187,7 @@ export default function AboutPage() {
           {/* ── LEADERSHIP ── */}
           <div>
             <Reveal>
-              <p className="font-display text-[11px] tracking-[0.25em] uppercase text-blue mb-4">The Team</p>
+              <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">The Team</p>
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-14">Leadership</h2>

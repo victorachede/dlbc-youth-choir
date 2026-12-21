@@ -73,9 +73,9 @@ export default function GalleryClient() {
             </div>
 
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="text-center px-6 py-8 rounded-sm bg-white/70 backdrop-blur-sm">
-                <p className="font-display text-[11px] tracking-[0.25em] uppercase text-blue mb-3">Moments</p>
-                <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl text-ink mb-3">
+              <div className="text-center px-6 py-8 rounded-sm bg-[#0A0C11]/70 backdrop-blur-sm">
+                <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-3">Moments</p>
+                <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-3">
                   Gallery
                 </h1>
                 <p className="text-ink-muted text-[15px] max-w-sm mx-auto">

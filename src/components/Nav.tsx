@@ -19,7 +19,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   // The home page is a dark stage (clear at the top, smoked glass once scrolled); every other page is still light.
-  const onStage = pathname === '/'
+  const onStage = true
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)

@@ -76,7 +76,7 @@ export default function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0C11]/95 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

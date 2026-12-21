@@ -171,7 +171,7 @@ export default function HomePage() {
         </section>
 
         {/* ── LIFE TOGETHER ── */}
-        <section className="bg-[#F4F1EC] text-ink py-24 sm:py-36 px-6 sm:px-10">
+        <section className="bg-[#10131A] text-ink py-24 sm:py-36 px-6 sm:px-10">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
             <Reveal>
               <div className="relative aspect-[4/5] sm:aspect-[5/4] rounded-[28px] overflow-hidden">
@@ -193,7 +193,7 @@ export default function HomePage() {
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
-                <Link href="/join" className="inline-block mt-10 bg-ink text-white text-[14px] font-medium px-7 py-3.5 rounded-full hover:bg-ink/85 transition-colors">
+                <Link href="/join" className="inline-block mt-10 bg-red text-white text-[14px] font-medium px-7 py-3.5 rounded-full hover:brightness-110 transition-colors">
                   See how to join
                 </Link>
               </Reveal>

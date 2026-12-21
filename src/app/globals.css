@@ -5,16 +5,16 @@
      sampled directly from the church's logo (blue #395780, red #e8393f)
      instead of the invented gold/dark palette the site launched with. */
   --color-white: #ffffff;
-  --color-surface: #f7f5f2;
-  --color-surface-2: #efece6;
-  --color-blue: #395780;
-  --color-blue-dim: rgba(57, 87, 128, 0.14);
-  --color-blue-faint: rgba(57, 87, 128, 0.06);
-  --color-red: #e8393f;
-  --color-ink: #1c2430;
-  --color-ink-muted: #5b6472;
-  --color-ink-dim: #8a91a0;
-  --color-border: rgba(28, 36, 48, 0.1);
+  --color-surface: #10131a;
+  --color-surface-2: #161a23;
+  --color-blue: #8db0e6;
+  --color-blue-dim: rgba(141, 176, 230, 0.28);
+  --color-blue-faint: rgba(141, 176, 230, 0.08);
+  --color-red: #ee4a50;
+  --color-ink: #f3f1ec;
+  --color-ink-muted: rgba(243, 241, 236, 0.68);
+  --color-ink-dim: rgba(243, 241, 236, 0.45);
+  --color-border: rgba(255, 255, 255, 0.1);
 }
 
 html {
@@ -25,7 +25,7 @@ html {
 
 body {
   overflow-x: clip;
-  background: var(--color-white);
+  background: #0a0c11;
   color: var(--color-ink);
   font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 300;

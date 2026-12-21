@@ -13,7 +13,7 @@ export default function UploadForm() {
   }, [state])
 
   return (
-    <form ref={formRef} action={formAction} className="flex flex-col gap-4 border border-border rounded-sm p-6 bg-white">
+    <form ref={formRef} action={formAction} className="flex flex-col gap-4 border border-border rounded-sm p-6 bg-surface">
       <div>
         <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Title</label>
         <input
@@ -58,7 +58,7 @@ export default function UploadForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 bg-blue text-white text-[13px] tracking-wide font-medium px-6 py-3 rounded-sm hover:bg-blue/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+        className="mt-1 bg-red text-white text-[13px] tracking-wide font-medium px-6 py-3 rounded-sm hover:brightness-110 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {pending ? (
           <>
