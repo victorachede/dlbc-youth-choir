@@ -26,7 +26,7 @@ export default function ClassMock() {
         <p className="text-[13px] text-[#A9D5B5]">Week 1 · open</p>
         <h3 className="font-display font-bold text-[24px] leading-tight mt-1">Rhythm and counting</h3>
         <p className="mt-2 text-[15px] text-white/65">Your notes for the week show here: what was taught, and what to practise before next class.</p>
-        <div className="relative mt-4 aspect-video rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+        <div className="relative mt-4 h-48 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
           <span className="w-14 h-14 rounded-full bg-ink text-[#0A0C11] flex items-center justify-center"><HugeiconsIcon icon={PlayIcon} size={22} fill="currentColor" /></span>
           <span className="absolute left-4 bottom-3 flex items-center gap-2 text-[13px] text-white/60"><HugeiconsIcon icon={Video01Icon} size={16} /> Lesson video</span>
         </div>
