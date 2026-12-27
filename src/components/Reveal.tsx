@@ -1,22 +1,18 @@
 'use client'
 
-import { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { ReactNode, useEffect, useRef } from 'react'
 
 type Direction = 'up' | 'left' | 'right'
 
-const OFFSETS: Record<Direction, { x?: number; y?: number }> = {
-  up: { y: 28 },
-  left: { x: -28 },
-  right: { x: 28 },
+const OFFSETS: Record<Direction, string> = {
+  up: 'translateY(28px)',
+  left: 'translateX(-28px)',
+  right: 'translateX(28px)',
 }
 
 /**
- * Scroll-triggered reveal — fades + slides an element in once, the first
- * time it enters the viewport. Replaces the original site's manual
- * IntersectionObserver wiring (`.reveal` / `.reveal-left` / `.reveal-right`
- * classes toggled by hand) with the same visual result via framer-motion,
- * so animation lives in one place instead of being re-implemented per page.
+ * Fades + slides an element in the first time it is scrolled to. The page is served with everything visible, so the
+ * words never wait for scripts: only what is still below the screen once scripts run is hidden, then revealed.
  */
 export default function Reveal({
   children,
@@ -29,22 +25,36 @@ export default function Reveal({
   delay?: number
   className?: string
 }) {
-  const reduceMotion = useReducedMotion()
-  const offset = OFFSETS[direction]
+  const ref = useRef<HTMLDivElement>(null)
 
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>
-  }
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+    el.style.opacity = '0'
+    el.style.transform = OFFSETS[direction]
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        const ease = `0.75s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`
+        el.style.transition = `opacity ${ease}, transform ${ease}`
+        el.style.opacity = ''
+        el.style.transform = ''
+        seen.disconnect()
+      },
+      { rootMargin: '0px 0px -40px 0px', threshold: 0.08 },
+    )
+    seen.observe(el)
+    return () => {
+      seen.disconnect()
+      el.style.opacity = ''
+      el.style.transform = ''
+    }
+  }, [direction, delay])
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, x: offset.x ?? 0, y: offset.y ?? 0 }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -40px 0px', amount: 0.08 }}
-      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }
