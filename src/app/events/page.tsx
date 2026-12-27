@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Reveal from '@/components/Reveal'
 import Link from 'next/link'
+import Countdown from '@/components/Countdown'
 import Page, { card, ghost } from '@/components/Page'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Calendar03Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons'
@@ -35,6 +36,7 @@ export default async function EventsPage() {
             <p className="text-[18px] mt-1">{next.month}</p>
             <h2 className="font-display font-bold text-[28px] leading-tight mt-8">{next.name}</h2>
             <p className="text-[15px] opacity-70 mt-2">{next.location} &middot; {next.time}</p>
+            <div className="mt-7"><Countdown to={new Date(next.starts_at).toISOString()} dark /></div>
           </div>
         </Reveal>
       )}
