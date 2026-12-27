@@ -46,7 +46,8 @@ export default function Footer() {
             ))}
           </ul>
           <ul className="flex flex-wrap gap-3 content-start">
-            {SOCIALS.map(({ label, href, Icon }) => (
+            {/* A profile shows once it has a real address. */}
+            {SOCIALS.filter((s) => s.href !== '#').map(({ label, href, Icon }) => (
               <li key={label}>
                 <a
                   href={href}
