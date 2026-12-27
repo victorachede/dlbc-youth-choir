@@ -19,6 +19,7 @@ export default function UploadForm() {
     const data = new FormData(form)
     const file = data.get('file') as File
     if (!String(data.get('title') ?? '').trim()) return setError('Give it a title.')
+    if (!String(data.get('by') ?? '').trim()) return setError('Add your @username.')
     if (!file?.size) return setError('Choose a file.')
     if (file.size > MAX_UPLOAD) return setError('File is too big. The limit is 50 MB.')
     setError('')
@@ -37,9 +38,16 @@ export default function UploadForm() {
         category: String(data.get('category') ?? ''),
         filename: file.name,
         url: blob.url,
+        by: String(data.get('by') ?? ''),
       })
       if (saved.error) setError(saved.error)
-      else { form.reset(); setChosen('') }
+      else {
+        // The name stays, for the next file.
+        const by = String(data.get('by') ?? '')
+        form.reset()
+        ;(form.elements.namedItem('by') as HTMLInputElement).value = by
+        setChosen('')
+      }
     } catch {
       setError('The upload did not finish. Check your connection and try again.')
     } finally {
@@ -57,6 +65,11 @@ export default function UploadForm() {
           placeholder="e.g. Song title — Soprano part"
           className="w-full bg-surface border border-border rounded-2xl px-4 py-3.5 text-[16px] text-ink outline-none focus:border-blue transition-colors placeholder:text-ink-dim"
         />
+      </div>
+
+      <div>
+        <label htmlFor="by" className="block text-[12px] tracking-wide text-ink-muted mb-2">Your @username</label>
+        <input id="by" name="by" autoCapitalize="none" placeholder="@victor" className="w-full bg-surface border border-border rounded-2xl px-4 py-3.5 text-[16px] text-ink outline-none focus:border-blue transition-colors placeholder:text-ink-dim" />
       </div>
 
       <div>

@@ -19,6 +19,7 @@ type Material = {
   title: string
   category: 'audio' | 'sheet_music'
   file_url: string
+  uploaded_by: string | null
   created_at: string
 }
 
@@ -36,7 +37,7 @@ export default async function MaterialsPage() {
   }
   const db = getDb()
   const rows = db
-    ? ((await db`select id, title, category, created_at from materials order by created_at desc`) as Omit<Material, 'file_url'>[])
+    ? ((await db`select id, title, category, created_at, uploaded_by from materials order by created_at desc`) as Omit<Material, 'file_url'>[])
     : []
   const materials: Material[] = rows.map((m) => ({ ...m, file_url: `/materials/file/${m.id}` }))
   const sheetMusic = materials.filter((m) => m.category === 'sheet_music')
@@ -60,7 +61,10 @@ export default async function MaterialsPage() {
               <li key={m.id}>
                 <a href={m.file_url} target="_blank" rel="noopener noreferrer" className={`${card} flex items-center gap-4 p-5 hover:bg-white/[0.07]`}>
                   <HugeiconsIcon icon={File02Icon} size={20} />
-                  <span className="flex-1 min-w-0 text-[16px]">{m.title}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-[16px]">{m.title}</span>
+                    {m.uploaded_by && <span className="block text-[13px] text-white/50 mt-0.5">Uploaded by {m.uploaded_by}</span>}
+                  </span>
                   <HugeiconsIcon icon={Download04Icon} size={18} className="text-white/60" />
                 </a>
               </li>
@@ -74,7 +78,9 @@ export default async function MaterialsPage() {
           <ul className="flex flex-col gap-2.5">
             {audioTracks.map((m) => (
               <li key={m.id} className={`${card} p-5`}>
-                <p className="text-[16px] mb-3">{m.title}</p>
+                <p className="text-[16px]">{m.title}</p>
+                {m.uploaded_by && <p className="text-[13px] text-white/50 mt-0.5">Uploaded by {m.uploaded_by}</p>}
+                <div className="mt-3" />
                 <AudioPlayer src={m.file_url} title={m.title} />
               </li>
             ))}

@@ -73,18 +73,20 @@ export async function removeAdmin(id: string) {
 }
 
 /** Records a file the admin's browser has just put in storage. */
-export async function saveMaterial(input: { title: string; category: string; filename: string; url: string }) {
+export async function saveMaterial(input: { title: string; category: string; filename: string; url: string; by: string }) {
   if (!(await isAdmin())) return { error: 'Not signed in.' }
   const title = input.title.trim().slice(0, 160)
   if (!title) return { error: 'A title is required.' }
+  const handle = input.by.trim().replace(/^@+/, '').replace(/\s+/g, '').slice(0, 30)
+  if (!handle) return { error: 'Add your @username.' }
   if (input.category !== 'audio' && input.category !== 'sheet_music') return { error: 'Invalid category.' }
   const db = getDb()
   if (!db) return { error: 'Database is not connected.' }
   // Asks our own storage about the file, so an address from anywhere else is refused.
   const stored = await head(input.url).catch(() => null)
   if (!stored || !(stored.contentType === 'application/pdf' || stored.contentType.startsWith('audio/'))) return { error: 'That file did not reach storage. Please try again.' }
-  await db`insert into materials (title, category, filename, content_type, size, data, url)
-           values (${title}, ${input.category}, ${input.filename.slice(0, 200)}, ${stored.contentType}, ${stored.size}, decode('', 'hex'), ${stored.url})`
+  await db`insert into materials (title, category, filename, content_type, size, data, url, uploaded_by)
+           values (${title}, ${input.category}, ${input.filename.slice(0, 200)}, ${stored.contentType}, ${stored.size}, decode('', 'hex'), ${stored.url}, ${'@' + handle})`
   revalidatePath('/admin/materials')
   revalidatePath('/materials')
   return { error: '' }

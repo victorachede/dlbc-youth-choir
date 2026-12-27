@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 export default async function AdminDashboardPage() {
   const db = getDb()
   const materials = db
-    ? ((await db`select id, title, category, created_at from materials order by created_at desc`) as { id: string; title: string; category: string }[])
+    ? ((await db`select id, title, category, created_at, uploaded_by from materials order by created_at desc`) as { id: string; title: string; category: string; uploaded_by: string | null }[])
     : []
 
   return (
@@ -36,7 +36,7 @@ export default async function AdminDashboardPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[14px] text-ink truncate">{m.title}</p>
-                <p className="text-[11px] text-ink-dim">{m.category === 'audio' ? 'Audio Track' : 'Sheet Music'}</p>
+                <p className="text-[11px] text-ink-dim">{m.category === 'audio' ? 'Audio Track' : 'Sheet Music'}{m.uploaded_by ? ` · ${m.uploaded_by}` : ''}</p>
               </div>
               <DeleteButton id={m.id} />
             </div>
