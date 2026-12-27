@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Page, { card } from '@/components/Page'
+import AutoRefresh from '@/components/AutoRefresh'
 import { getDb } from '@/lib/db'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { CheckmarkCircle02Icon, AlertCircleIcon } from '@hugeicons/core-free-icons'
@@ -32,10 +33,10 @@ export default async function StatusPage() {
     { name: 'Music materials', ok: materials },
   ]
   const good = parts.every((p) => p.ok)
-  const checked = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Africa/Lagos' }).format(new Date())
+  const checked = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Africa/Lagos' }).format(new Date())
 
   return (
-    <Page first={good ? 'All is' : 'Something'} second={good ? 'well.' : 'is off.'} note={`Checked ${checked}, Nigeria time. Reload to check again.`}>
+    <Page first={good ? 'All is' : 'Something'} second={good ? 'well.' : 'is off.'} note={`Checked ${checked}, Nigeria time. Updates by itself.`}>
       <ul className="flex flex-col gap-2.5">
         {parts.map((p) => (
           <li key={p.name} className={`${card} flex items-center gap-4 p-5`}>
@@ -45,6 +46,7 @@ export default async function StatusPage() {
           </li>
         ))}
       </ul>
+      <AutoRefresh seconds={30} />
     </Page>
   )
 }
