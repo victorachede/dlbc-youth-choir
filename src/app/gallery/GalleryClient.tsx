@@ -45,7 +45,7 @@ const RETREAT = [
   { src: '/photos/retreat-2026/14.jpg', caption: 'Violins', shape: 'w' },
   { src: '/photos/retreat-2026/09.jpg', caption: 'Listening', shape: 'w' },
   { src: '/photos/retreat-2026/08.jpg', caption: 'A quiet moment', shape: 't' },
-  { src: '/photos/retreat-2026/19.jpg', caption: 'Singing along', shape: 't' },
+  { src: '/photos/retreat-2026/19.jpg', caption: 'Mrs Deborah Ode', shape: 't' },
   { src: '/photos/retreat-2026/03.jpg', caption: 'On the trumpet', shape: 'w' },
   { src: '/photos/retreat-2026/12.jpg', caption: 'Retreat songs', shape: 'w' },
   { src: '/photos/retreat-2026/13.jpg', caption: 'On the keys', shape: 'w' },
