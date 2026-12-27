@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/music', label: 'Music' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/events', label: 'Events' },
+  { href: '/blog', label: 'Blog' },
   { href: '/live', label: 'Live' },
 ]
 

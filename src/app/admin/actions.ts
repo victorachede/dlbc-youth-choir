@@ -82,7 +82,7 @@ export async function saveMaterial(input: { title: string; category: string; fil
   if (!db) return { error: 'Database is not connected.' }
   // Asks our own storage about the file, so an address from anywhere else is refused.
   const stored = await head(input.url).catch(() => null)
-  if (!stored) return { error: 'That file did not reach storage. Please try again.' }
+  if (!stored || !(stored.contentType === 'application/pdf' || stored.contentType.startsWith('audio/'))) return { error: 'That file did not reach storage. Please try again.' }
   await db`insert into materials (title, category, filename, content_type, size, data, url)
            values (${title}, ${input.category}, ${input.filename.slice(0, 200)}, ${stored.contentType}, ${stored.size}, decode('', 'hex'), ${stored.url})`
   revalidatePath('/admin/materials')

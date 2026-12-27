@@ -9,6 +9,7 @@ const LINKS = [
   { href: '/events', label: 'Events' },
   { href: '/branches', label: 'Branches' },
   { href: '/materials', label: 'Materials' },
+  { href: '/blog', label: 'Blog' },
   { href: '/join', label: 'Join' },
   { href: '/status', label: 'Status' },
 ]
