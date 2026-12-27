@@ -32,6 +32,18 @@ const PHOTOS = [
 
 // December retreat, 2026. Wide shots take the full row; tall ones sit two to a row.
 const RETREAT = [
+  { src: '/photos/retreat-2026/22.jpg', caption: 'Pastor Ezekiel Ode, Choir Master', shape: 'w' },
+  { src: '/photos/retreat-2026/21.jpg', caption: 'Lead voices', shape: 'w' },
+  { src: '/photos/retreat-2026/24.jpg', caption: 'Leading', shape: 't' },
+  { src: '/photos/retreat-2026/27.jpg', caption: 'Before the choir', shape: 't' },
+  { src: '/photos/retreat-2026/23.jpg', caption: 'In pink', shape: 'w' },
+  { src: '/photos/retreat-2026/25.jpg', caption: 'Strings, waiting', shape: 'w' },
+  { src: '/photos/retreat-2026/26.jpg', caption: 'Keeping time', shape: 'w' },
+  { src: '/photos/retreat-2026/28.jpg', caption: 'On the mic', shape: 't' },
+  { src: '/photos/retreat-2026/30.jpg', caption: 'Serving lunch', shape: 't' },
+  { src: '/photos/retreat-2026/32.jpg', caption: 'Singing', shape: 'w' },
+  { src: '/photos/retreat-2026/29.jpg', caption: 'Lunch break', shape: 'w' },
+  { src: '/photos/retreat-2026/31.jpg', caption: 'A spoonful', shape: 'w' },
   { src: '/photos/retreat-2026/18.jpg', caption: 'Strings', shape: 'w' },
   { src: '/photos/retreat-2026/20.jpg', caption: 'The choir in song', shape: 't' },
   { src: '/photos/retreat-2026/05.jpg', caption: 'Keeping time', shape: 't' },
