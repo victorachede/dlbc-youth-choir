@@ -15,6 +15,7 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
     <div className="min-h-screen bg-surface">
       <header className="border-b border-border bg-surface px-6 py-4 flex items-center justify-between">
         <p className="font-display text-[15px] text-ink">Choir Admin</p>
+        <a href="/qr" className="ml-auto mr-5 text-[13px] text-ink-muted hover:text-ink">QR code</a>
         <form action={signOut}>
           <button className="text-[13px] text-ink-muted hover:text-ink transition-colors">Sign Out</button>
         </form>

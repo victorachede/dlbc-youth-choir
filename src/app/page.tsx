@@ -8,6 +8,7 @@ import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
 import PhotoReveal from '@/components/PhotoReveal'
 import Countdown from '@/components/Countdown'
+import EventActions from '@/components/EventActions'
 import HeroMedia, { type HeroSlide } from '@/components/HeroMedia'
 
 // TODO: drop real footage into /public/hero once a video exists — the hero
@@ -249,6 +250,7 @@ export default async function HomePage() {
               <div className="mb-4">
                 <p className="text-[15px] text-white/70 mb-3">Until {events[0].name}</p>
                 <Countdown to={new Date(events[0].starts_at).toISOString()} />
+                <div className="mt-4"><EventActions event={events[0]} /></div>
               </div>
             )}
             <div className="grid gap-3 sm:gap-4">

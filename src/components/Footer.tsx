@@ -10,6 +10,7 @@ const LINKS = [
   { href: '/branches', label: 'Branches' },
   { href: '/materials', label: 'Materials' },
   { href: '/join', label: 'Join' },
+  { href: '/status', label: 'Status' },
 ]
 
 // TODO: replace href: '#' with real profile/channel URLs as they become available.

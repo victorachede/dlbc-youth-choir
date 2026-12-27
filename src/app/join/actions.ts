@@ -1,6 +1,7 @@
 'use server'
 
 import { getDb } from '@/lib/db'
+import { tellAdmins } from '@/lib/notify'
 
 const BRANCHES = ['Makurdi', 'Guma', 'Konshisha', 'Wannune', 'Oju', 'Otukpo']
 const VOICES = ['Soprano', 'Alto', 'Tenor', 'Bass', 'Not sure yet']
@@ -32,6 +33,7 @@ export async function submitApplication(input: JoinInput): Promise<{ ok: boolean
   try {
     await db`insert into applications (name, phone, email, branch, voice_part, experience, message)
              values (${name}, ${phone}, ${email || null}, ${input.branch}, ${input.voicePart}, ${experience || null}, ${message || null})`
+    await tellAdmins({ name, branch: input.branch, voicePart: input.voicePart })
     return { ok: true }
   } catch {
     return { ok: false, error: 'Something went wrong saving your application. Please try again.' }
