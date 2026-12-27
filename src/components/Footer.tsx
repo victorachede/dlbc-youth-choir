@@ -63,7 +63,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col sm:flex-row justify-between gap-2 text-[12px] text-white/35">
           <p>&copy; {new Date().getFullYear()} DLBC Makurdi Youth Choir. All rights reserved.</p>
-          <p>Contact: <a href="mailto:victorachede@gmail.com" className="text-white/55 hover:text-white transition-colors">victorachede@gmail.com</a></p>
+          <p>Need something like this? <a href="mailto:victorachede@gmail.com?subject=I%20need%20a%20website" className="text-white/55 hover:text-white transition-colors">Contact victorachede@gmail.com</a></p>
         </div>
        </div>
       </div>
