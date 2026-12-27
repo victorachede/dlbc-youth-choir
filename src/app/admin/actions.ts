@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { del, head } from '@vercel/blob'
 import { getDb } from '@/lib/db'
 import { isAdmin, hashPassword, verifyPassword, startSession, endSession } from '@/lib/admin-auth'
 
@@ -71,21 +72,19 @@ export async function removeAdmin(id: string) {
   revalidatePath('/admin/team')
 }
 
-const MAX_FILE = 3 * 1024 * 1024
-
-export async function uploadMaterial(_prev: { error: string } | undefined, formData: FormData) {
+/** Records a file the admin's browser has just put in storage. */
+export async function saveMaterial(input: { title: string; category: string; filename: string; url: string }) {
   if (!(await isAdmin())) return { error: 'Not signed in.' }
-  const title = String(formData.get('title') ?? '').trim().slice(0, 160)
-  const category = String(formData.get('category') ?? '')
-  const file = formData.get('file') as File | null
-  if (!title || !file || file.size === 0) return { error: 'A title and a file are required.' }
-  if (category !== 'audio' && category !== 'sheet_music') return { error: 'Invalid category.' }
-  if (file.size > MAX_FILE) return { error: 'File is too big. The limit is 3 MB (a short mp3 or a PDF).' }
+  const title = input.title.trim().slice(0, 160)
+  if (!title) return { error: 'A title is required.' }
+  if (input.category !== 'audio' && input.category !== 'sheet_music') return { error: 'Invalid category.' }
   const db = getDb()
   if (!db) return { error: 'Database is not connected.' }
-  const hex = Buffer.from(await file.arrayBuffer()).toString('hex')
-  await db`insert into materials (title, category, filename, content_type, size, data)
-           values (${title}, ${category}, ${file.name.slice(0, 200)}, ${file.type || 'application/octet-stream'}, ${file.size}, decode(${hex}, 'hex'))`
+  // Asks our own storage about the file, so an address from anywhere else is refused.
+  const stored = await head(input.url).catch(() => null)
+  if (!stored) return { error: 'That file did not reach storage. Please try again.' }
+  await db`insert into materials (title, category, filename, content_type, size, data, url)
+           values (${title}, ${input.category}, ${input.filename.slice(0, 200)}, ${stored.contentType}, ${stored.size}, decode('', 'hex'), ${stored.url})`
   revalidatePath('/admin/materials')
   revalidatePath('/materials')
   return { error: '' }
@@ -95,7 +94,8 @@ export async function deleteMaterial(id: string) {
   if (!(await isAdmin())) return
   const db = getDb()
   if (!db) return
-  await db`delete from materials where id = ${id}`
+  const rows = await db`delete from materials where id = ${id} returning url`
+  if (rows[0]?.url) await del(rows[0].url).catch((err) => console.error('[materials] file left in storage', err))
   revalidatePath('/admin/materials')
   revalidatePath('/materials')
 }

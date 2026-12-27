@@ -1,20 +1,51 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import { useState } from 'react'
+import { upload } from '@vercel/blob/client'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Loading03Icon, Upload04Icon } from '@hugeicons/core-free-icons'
-import { uploadMaterial } from '@/app/admin/actions'
+import { saveMaterial } from '@/app/admin/actions'
+import { MAX_UPLOAD } from '@/lib/uploads'
 
 export default function UploadForm() {
-  const [state, formAction, pending] = useActionState(uploadMaterial, undefined)
-  const formRef = useRef<HTMLFormElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [percent, setPercent] = useState(0)
+  const [error, setError] = useState('')
 
-  useEffect(() => {
-    if (state && state.error === '') formRef.current?.reset()
-  }, [state])
+  async function send(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const file = data.get('file') as File
+    if (file.size > MAX_UPLOAD) return setError('File is too big. The limit is 50 MB.')
+    setError('')
+    setPercent(0)
+    setBusy(true)
+    try {
+      // The file goes straight from this browser to storage; only its address comes to the site.
+      const blob = await upload(file.name, file, {
+        access: 'public',
+        handleUploadUrl: '/api/admin/upload',
+        multipart: file.size > 5 * 1024 * 1024,
+        onUploadProgress: (p) => setPercent(Math.round(p.percentage)),
+      })
+      const saved = await saveMaterial({
+        title: String(data.get('title') ?? ''),
+        category: String(data.get('category') ?? ''),
+        filename: file.name,
+        url: blob.url,
+      })
+      if (saved.error) setError(saved.error)
+      else form.reset()
+    } catch {
+      setError('The upload did not finish. Check your connection and try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
-    <form ref={formRef} action={formAction} className="flex flex-col gap-4 border border-border rounded-2xl p-6 bg-surface">
+    <form onSubmit={send} className="flex flex-col gap-4 border border-border rounded-2xl p-6 bg-surface">
       <div>
         <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Title</label>
         <input
@@ -44,7 +75,7 @@ export default function UploadForm() {
       </div>
 
       <div>
-        <label className="block text-[12px] tracking-wide text-ink-muted mb-2">File (PDF or audio, up to 3 MB)</label>
+        <label className="block text-[12px] tracking-wide text-ink-muted mb-2">File (PDF or audio, up to 50 MB)</label>
         <input
           required
           type="file"
@@ -54,16 +85,16 @@ export default function UploadForm() {
         />
       </div>
 
-      {state?.error && <p className="text-[13px] text-red">{state.error}</p>}
+      {error && <p className="text-[13px] text-red">{error}</p>}
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={busy}
         className="mt-1 bg-ink text-[#0A0C11] text-[13px] tracking-wide font-medium px-6 py-3.5 rounded-full hover:brightness-90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
       >
-        {pending ? (
+        {busy ? (
           <>
-            <HugeiconsIcon icon={Loading03Icon} size={14} className="animate-spin" /> Uploading...
+            <HugeiconsIcon icon={Loading03Icon} size={14} className="animate-spin" /> Uploading {percent}%
           </>
         ) : (
           <>

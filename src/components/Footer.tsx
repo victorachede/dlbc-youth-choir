@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { SiYoutube, SiDiscord, SiSpotify, SiApplemusic, SiFacebook, SiInstagram } from 'react-icons/si'
+import { SiYoutube, SiSpotify, SiApplemusic, SiFacebook, SiInstagram } from 'react-icons/si'
 
 const LINKS = [
   { href: '/about', label: 'About' },
@@ -17,7 +17,6 @@ const LINKS = [
 // Icons are wired up and ready — only the links themselves are placeholder.
 const SOCIALS = [
   { label: 'YouTube', href: '#', Icon: SiYoutube },
-  { label: 'Discord', href: 'https://discord.gg/jrwhK9ngRe', Icon: SiDiscord },
   { label: 'Spotify', href: '#', Icon: SiSpotify },
   { label: 'Apple Music', href: '#', Icon: SiApplemusic },
   { label: 'Facebook', href: '#', Icon: SiFacebook },
