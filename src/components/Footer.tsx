@@ -19,7 +19,7 @@ const LINKS = [
 // TODO: replace href: '#' with real profile/channel URLs as they become available.
 // Icons are wired up and ready — only the links themselves are placeholder.
 const SOCIALS = [
-  { label: 'YouTube', href: '#', Icon: SiYoutube },
+  { label: 'YouTube', href: 'https://www.youtube.com/@dlsovoicebenuecentral', Icon: SiYoutube },
   { label: 'Spotify', href: '#', Icon: SiSpotify },
   { label: 'Apple Music', href: '#', Icon: SiApplemusic },
   { label: 'Facebook', href: '#', Icon: SiFacebook },
