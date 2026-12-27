@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Page from '@/components/Page'
 import PhotoReveal from '@/components/PhotoReveal'
+import ShareAlbum from '@/components/ShareAlbum'
 import PhotoTile from '@/components/PhotoTile'
 import Lightbox from '@/components/Lightbox'
 
@@ -55,7 +56,7 @@ const RETREAT = [
 
 // One shared list so the lightbox can step through every photo on the page,
 // hero mosaic included, regardless of which grid it was clicked from.
-const ALL_PHOTOS = [...RETREAT, ...HERO_PHOTOS, ...PHOTOS]
+const ALL_PHOTOS = [...RETREAT.map((p) => ({ ...p, full: p.src.replace('retreat-2026/', 'retreat-2026/full/') })), ...HERO_PHOTOS, ...PHOTOS]
 
 export default function GalleryClient() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
@@ -63,8 +64,9 @@ export default function GalleryClient() {
   return (
     <>
       <Page first="Moments" second="we kept." note="Worship, fellowship and life together. Tap a photo to open it.">
-        <h2 className="font-display font-semibold text-[28px] mb-1">December Retreat</h2>
-        <p className="text-[15px] text-white/55 mb-5">2026</p>
+        <h2 id="retreat" className="scroll-mt-24 font-display font-semibold text-[28px] mb-1">December Retreat 2026</h2>
+        <p className="text-[15px] text-white/55 mb-4">Were you there? Tap your photo to download or share it.</p>
+        <div className="mb-5"><ShareAlbum path="/retreat" title="DLBC Youth Choir December Retreat photos" /></div>
         <div className="grid grid-cols-2 gap-2.5">
           {RETREAT.map((photo, i) => {
             const tall = photo.shape === 't'

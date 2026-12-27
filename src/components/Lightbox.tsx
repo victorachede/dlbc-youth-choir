@@ -8,6 +8,8 @@ import { Cancel01Icon, ArrowLeft01Icon, ArrowRight01Icon, Download04Icon, Share0
 export interface LightboxPhoto {
   src: string
   caption: string
+  /** The original file, when what is shown is a smaller copy. */
+  full?: string
 }
 
 export default function Lightbox({
@@ -54,10 +56,21 @@ export default function Lightbox({
 
   if (!open || !photo) return null
 
-  const absoluteUrl = typeof window !== 'undefined' ? `${window.location.origin}${photo.src}` : photo.src
+  const absoluteUrl = typeof window !== 'undefined' ? `${window.location.origin}${photo.full ?? photo.src}` : photo.src
 
   async function handleShare() {
     if (!photo) return
+    // Send the picture itself where the phone allows it, so it can go straight to a chat or status.
+    try {
+      const blob = await (await fetch(photo.full ?? photo.src)).blob()
+      const file = new File([blob], 'dlbc-youth-choir.jpg', { type: blob.type || 'image/jpeg' })
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: photo.caption })
+        return
+      }
+    } catch (e) {
+      if (e instanceof Error && e.name === 'AbortError') return
+    }
     try {
       if (navigator.share) {
         await navigator.share({ title: photo.caption, url: absoluteUrl })
@@ -126,8 +139,8 @@ export default function Lightbox({
           <p className="font-accent italic font-light text-white text-[15px] sm:text-base">{photo.caption}</p>
           <div className="flex items-center gap-2">
             <a
-              href={photo.src}
-              download
+              href={photo.full ?? photo.src}
+              download={`dlbc-youth-choir-${(photo.full ?? photo.src).split('/').pop()}`}
               onClick={(e) => e.stopPropagation()}
               aria-label="Download photo"
               className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"

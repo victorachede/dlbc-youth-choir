@@ -85,6 +85,20 @@ export default async function HomePage() {
           </div>
         </div>
 
+        {/* ── RETREAT PHOTOS ── */}
+        <section className="pt-12 px-6 sm:px-10">
+          <Link href="/retreat" className="group max-w-3xl mx-auto flex items-center gap-4 rounded-3xl bg-[#f3f1ec] text-[#161613] p-4">
+            <span className="relative w-20 h-20 shrink-0 rounded-2xl overflow-hidden">
+              <Image src="/photos/retreat-2026/18.jpg" alt="" fill sizes="80px" className="object-cover" />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-display font-bold text-[19px] leading-tight">Get your retreat photos</span>
+              <span className="block text-[14px] text-[#161613]/60 mt-1">December 2026</span>
+            </span>
+            <HugeiconsIcon icon={ArrowRight02Icon} size={22} className="shrink-0 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </section>
+
         {/* ── WHO WE ARE ── */}
         <section className="py-16 sm:py-28 px-6 sm:px-10">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-24 items-center">
