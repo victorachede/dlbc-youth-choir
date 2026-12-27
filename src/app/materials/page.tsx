@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
-import Page, { card } from '@/components/Page'
+import Page, { card, ghost } from '@/components/Page'
+import { redirect } from 'next/navigation'
+import { currentMember, canSeeMaterials } from '@/lib/member-auth'
+import { memberSignOut } from '@/app/members/actions'
 import { getDb } from '@/lib/db'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { File02Icon, MusicNote01Icon, Download04Icon } from '@hugeicons/core-free-icons'
@@ -21,6 +24,15 @@ type Material = {
 export const dynamic = 'force-dynamic'
 
 export default async function MaterialsPage() {
+  const member = await currentMember()
+  if (!(await canSeeMaterials())) {
+    if (!member) redirect('/members/login')
+    return (
+      <Page first="Almost" second="there." note={`Thanks, ${member.name.split(' ')[0]}. A choir leader needs to approve your account. Check back soon.`}>
+        <form action={memberSignOut}><button className={ghost}>Sign out</button></form>
+      </Page>
+    )
+  }
   const db = getDb()
   const rows = db
     ? ((await db`select id, title, category, created_at from materials order by created_at desc`) as Omit<Material, 'file_url'>[])
@@ -69,6 +81,7 @@ export default async function MaterialsPage() {
           </ul>
         )}
       </section>
+      {member && <form action={memberSignOut} className="mt-14"><button className={ghost}>Sign out</button></form>}
     </Page>
   )
 }

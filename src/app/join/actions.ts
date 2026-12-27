@@ -1,10 +1,8 @@
 'use server'
 
+import { BRANCHES, VOICES } from '@/lib/choir'
 import { getDb } from '@/lib/db'
 import { tellAdmins } from '@/lib/notify'
-
-const BRANCHES = ['Makurdi', 'Guma', 'Konshisha', 'Wannune', 'Oju', 'Otukpo']
-const VOICES = ['Soprano', 'Alto', 'Tenor', 'Bass', 'Not sure yet']
 
 export type JoinInput = {
   name: string; phone: string; email: string; branch: string; voicePart: string

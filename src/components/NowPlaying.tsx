@@ -15,11 +15,13 @@ export default function NowPlaying() {
   const [song, setSong] = useState<Song | null>(null)
   const [playing, setPlaying] = useState(false)
   const audio = useRef<HTMLAudioElement>(null)
-  const hidden = usePathname().startsWith('/admin')
+  const path = usePathname()
+  const hidden = path.startsWith('/admin') || path.startsWith('/members')
 
   useEffect(() => {
     fetch('/api/now-playing').then((r) => r.json()).then((d) => setSong(d.song)).catch(() => {})
-  }, [])
+    // Asked again on each page, so it appears after signing in and goes after signing out.
+  }, [path])
 
   useEffect(() => { if (hidden) audio.current?.pause() }, [hidden])
 
