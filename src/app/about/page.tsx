@@ -2,7 +2,11 @@ import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
-import PhotoTile from '@/components/PhotoTile'
+import PhotoReveal from '@/components/PhotoReveal'
+import Image from 'next/image'
+import Link from 'next/link'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { StarIcon, FavouriteIcon, UserGroupIcon, BookOpen01Icon, HandPrayerIcon, Plant01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons'
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -11,31 +15,15 @@ export const metadata: Metadata = {
 }
 
 const VALUES = [
-  {
-    title: 'Excellence',
-    text: 'We bring our best to every rehearsal and every service. Excellence is not pride — it is reverence. God deserves nothing less than our finest.',
-  },
-  {
-    title: 'Authenticity',
-    text: 'We sing what we believe and believe what we sing. Our worship is not performance — it is an honest outpouring of hearts that have encountered the living God.',
-  },
-  {
-    title: 'Community',
-    text: 'We are more than a choir. We are a family. We carry each other through life, not just through harmonies. Brotherhood and sisterhood are non-negotiable.',
-  },
-  {
-    title: 'Discipleship',
-    text: 'Every member is a disciple first, a musician second. We grow spiritually together — through the Word, through prayer, and through intentional accountability.',
-  },
-  {
-    title: 'Humility',
-    text: 'The best voices in the room serve the song, not themselves. We submit our gifts to the Holy Spirit and to one another, always.',
-  },
-  {
-    title: 'Legacy',
-    text: 'We are building something that outlasts us. Every rehearsal deposits into a legacy of worship that will influence generations in Makurdi and beyond.',
-  },
+  { title: 'Excellence', icon: StarIcon, text: 'God deserves our finest, at every rehearsal and service.' },
+  { title: 'Authenticity', icon: FavouriteIcon, text: 'We sing what we believe and believe what we sing.' },
+  { title: 'Community', icon: UserGroupIcon, text: 'A family that carries each other through life.' },
+  { title: 'Discipleship', icon: BookOpen01Icon, text: 'A disciple first, a musician second.' },
+  { title: 'Humility', icon: HandPrayerIcon, text: 'Voices serve the song, not themselves.' },
+  { title: 'Legacy', icon: Plant01Icon, text: 'Building worship that outlasts us.' },
 ]
+
+const STATS = [['460+', 'Members'], ['5+', 'Years active'], ['100+', 'Performances'], ['12', 'Voice sections']]
 
 const LEADERS = [
   { initials: 'EO', name: 'Ezekiel Ode', role: 'Choir Master' },
@@ -43,158 +31,120 @@ const LEADERS = [
   { initials: 'DA', name: 'David Agber', role: 'Music Director' },
 ]
 
+const heading = 'font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.4rem)]'
+const soft = 'font-accent italic font-normal text-white/55'
+
+function Photo({ src, alt, shape }: { src: string; alt: string; shape: string }) {
+  return (
+    <PhotoReveal>
+      <div className={`relative ${shape} rounded-2xl overflow-hidden ring-1 ring-white/10`}>
+        <Image src={src} alt={alt} fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+      </div>
+    </PhotoReveal>
+  )
+}
+
 export default function AboutPage() {
   return (
     <>
       <Nav />
-      <main className="flex-1">
+      <main className="flex-1 bg-[#0A0C11] text-white overflow-x-clip pt-32 sm:pt-40">
+        <div className="max-w-3xl mx-auto px-6 sm:px-10 pb-24">
 
-        {/* ── HERO — editorial split, photo framed off-axis ── */}
-        <section className="pt-32 sm:pt-40 pb-20 sm:pb-28 bg-surface border-b border-border overflow-hidden">
-          <div className="max-w-5xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div>
-              <Reveal delay={0.05}>
-                <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-8 leading-tight">
-                  More Than Music.<br /><em className="font-accent italic font-normal text-blue">A Ministry.</em>
-                </h1>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="text-ink-muted text-[15px] leading-[1.9] mb-5 max-w-md">
-                  The DLBC Makurdi Youth Choir is a Spirit-led worship ministry born out of a deep hunger
-                  for authentic, heaven-touching praise. We are young voices — raw, refined, and resolute —
-                  committed to excellence in worship and the glory of God through every note we sing.
-                </p>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <p className="text-ink-muted text-[15px] leading-[1.9] max-w-md">
-                  We don&apos;t perform. We pray with our voices. Every rehearsal, every Sunday, every stage is an altar.
-                </p>
-              </Reveal>
-            </div>
-            <Reveal direction="right">
-              {/* Offset frame behind the photo — the one purely decorative touch
-                  that makes this read as a considered editorial spread rather
-                  than just "text left, image right." */}
-              <div className="relative">
-                <div className="absolute -top-4 -right-4 bottom-4 left-4 border border-blue/25 rounded-sm -z-10" aria-hidden />
-                <PhotoTile
-                  src="/photos/lineup-formal.jpg"
-                  alt="Choir robed and ready"
-                  aspect="4/5"
-                  className="rounded-sm"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 pb-24 pt-24">
-
-          {/* ── STATS ── */}
           <Reveal>
-            <div className="grid grid-cols-2 sm:grid-cols-4 border border-border mb-24 rounded-sm overflow-hidden">
-              {[
-                { number: '460+', label: 'Members' },
-                { number: '5+', label: 'Years Active' },
-                { number: '100+', label: 'Performances' },
-                { number: '12', label: 'Voice Sections' },
-              ].map((stat, i) => (
-                <div
-                  key={stat.label}
-                  className={`p-7 sm:p-10 text-center hover:bg-surface-2 transition-colors ${i < 3 ? 'border-r border-border' : ''}`}
-                >
-                  <span className="font-display text-3xl text-blue block mb-3">{stat.number}</span>
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-ink-dim">{stat.label}</span>
+            <h1 className="font-display font-bold leading-[0.95] tracking-[-0.03em] text-[clamp(2.7rem,10vw,6rem)]">
+              More than music.<br /><span className={soft}>A ministry.</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <p className="mt-7 mb-10 text-white/70 text-[18px] leading-relaxed max-w-md">
+              We don&apos;t perform. We pray with our voices. Every rehearsal, every stage is an altar.
+            </p>
+          </Reveal>
+          <Photo src="/photos/lineup-formal.jpg" alt="Choir lined up and ready" shape="aspect-[4/5] sm:aspect-[4/3]" />
+
+          <Reveal>
+            <dl className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {STATS.map(([n, l]) => (
+                <div key={l} className="flex flex-col-reverse items-center rounded-2xl border border-white/10 bg-white/[0.03] py-6">
+                  <dt className="text-[13px] text-white/50 mt-2">{l}</dt>
+                  <dd className="font-display font-bold text-[2.4rem] leading-none">{n}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </Reveal>
 
-          {/* ── STORY ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-10 sm:gap-16 mb-24 pt-16 border-t border-border">
-            <div>
-              <Reveal>
-                <h3 className="font-accent italic font-normal text-2xl sm:text-3xl text-ink mb-7 leading-snug">
-                  Born from a hunger<br />the world couldn&apos;t satisfy.
-                </h3>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <p className="text-ink-muted text-[15px] leading-[1.95] mb-5 max-w-xl">
-                  It started with a handful of young people who refused to let worship be ordinary. In the early days,
-                  there were no microphones, no arrangements, no stage — just voices raised in a small hall in Makurdi,
-                  believing that God inhabits the praise of His people.
-                </p>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="text-ink-muted text-[15px] leading-[1.95] mb-5 max-w-xl">
-                  Under the founding vision of Choir Master Ezekiel Ode, what began as a small ensemble grew into one
-                  of the most distinctive youth worship ministries in Benue State. Not because of talent alone, but
-                  because of intentionality — a decision to treat music as sacred, rehearsal as discipline, and community
-                  as covenant.
-                </p>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <p className="text-ink-muted text-[15px] leading-[1.95] max-w-xl">
-                  Today, the DLBC Makurdi Youth Choir stands as a testimony: that when young people surrender their gifts
-                  to God, He multiplies them beyond imagination.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* ── VALUES ── */}
-          <div className="mb-24">
+          <section className="pt-24 sm:pt-32">
+            <Reveal><h2 className={`${heading} mb-7`}>It started in a<br /><span className={soft}>small hall.</span></h2></Reveal>
             <Reveal delay={0.05}>
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-14 text-center">Our Core Values</h2>
-            </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {VALUES.map((value, i) => (
-                <Reveal key={value.title} delay={i * 0.05}>
-                  <div className="border border-border rounded-sm p-7 h-full hover:border-blue-dim transition-colors">
-                    <span className="font-display text-blue/40 text-2xl block mb-4">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="font-display text-[16px] text-ink mb-3">{value.title}</h3>
-                    <p className="text-ink-muted text-[13.5px] leading-relaxed">{value.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-
-          {/* ── PULL QUOTE ── */}
-          <Reveal>
-            <div className="text-center py-16 border-y border-border mb-24">
-              <span className="font-accent text-5xl text-blue/30 block mb-2">&ldquo;</span>
-              <p className="font-accent italic font-normal text-xl sm:text-2xl text-ink max-w-2xl mx-auto leading-snug mb-5">
-                Music is not what we do on Sundays. It is who we are every day —
-                people whose lives are a continuous act of worship.
+              <p className="text-white/70 text-[17px] leading-[1.75]">
+                A handful of young people in Makurdi, no microphones and no stage, just voices raised and a belief
+                that God inhabits the praise of His people.
               </p>
-              <span className="text-[12px] tracking-wide text-ink-dim">— Ezekiel Ode, Choir Master</span>
-            </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-5 mb-10 text-white/70 text-[17px] leading-[1.75]">
+                Under Choir Master Ezekiel Ode it grew into one of the most distinctive youth worship ministries in
+                Benue State, by treating music as sacred, rehearsal as discipline and community as covenant.
+              </p>
+            </Reveal>
+            <Photo src="/photos/stage-group-photo.jpg" alt="The choir on stage" shape="aspect-[4/3]" />
+          </section>
+
+          <section className="pt-24 sm:pt-32">
+            <Reveal><h2 className={`${heading} mb-8`}>What we<br /><span className={soft}>stand for.</span></h2></Reveal>
+            <ul className="grid gap-2.5 sm:grid-cols-2">
+              {VALUES.map((v, i) => (
+                <li key={v.title}>
+                  <Reveal delay={(i % 2) * 0.06} className="h-full">
+                    <div className="h-full flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                      <span className="w-11 h-11 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                        <HugeiconsIcon icon={v.icon} size={20} />
+                      </span>
+                      <div>
+                        <h3 className="font-display font-semibold text-[18px]">{v.title}</h3>
+                        <p className="mt-1 text-[14px] leading-relaxed text-white/60">{v.text}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <Reveal>
+            <blockquote className="pt-24 sm:pt-32">
+              <p className="font-accent italic text-[clamp(1.9rem,5.5vw,2.8rem)] leading-[1.2]">
+                &ldquo;Music is not what we do on Sundays. It is who we are every day.&rdquo;
+              </p>
+              <footer className="mt-5 text-[14px] text-white/55">Ezekiel Ode, Choir Master</footer>
+            </blockquote>
           </Reveal>
 
-          {/* ── LEADERSHIP ── */}
-          <div>
-            <Reveal delay={0.05}>
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-14">Leadership</h2>
-            </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <section className="pt-24 sm:pt-32">
+            <Reveal><h2 className={`${heading} mb-8`}>Our<br /><span className={soft}>leaders.</span></h2></Reveal>
+            <ul className="flex flex-col gap-2.5">
               {LEADERS.map((leader, i) => (
-                <Reveal key={leader.name} delay={i * 0.06}>
-                  <div className="text-center">
-                    {/* TODO: replace initials avatar with a real headshot once available */}
-                    <div className="w-20 h-20 mx-auto rounded-full border border-blue/40 flex items-center justify-center font-display text-blue text-lg mb-4">
-                      {leader.initials}
+                <li key={leader.name}>
+                  <Reveal delay={i * 0.06}>
+                    {/* TODO: replace initials with a real headshot once available */}
+                    <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                      <span className="w-14 h-14 shrink-0 rounded-full bg-white/10 flex items-center justify-center font-display font-semibold">{leader.initials}</span>
+                      <div>
+                        <h3 className="font-display font-semibold text-[18px]">{leader.name}</h3>
+                        <p className="text-[14px] text-white/55">{leader.role}</p>
+                      </div>
                     </div>
-                    <h4 className="font-display text-[15px] text-ink">{leader.name}</h4>
-                    <p className="text-[12px] text-ink-dim">{leader.role}</p>
-                  </div>
-                </Reveal>
+                  </Reveal>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+            <Reveal>
+              <Link href="/join" className="inline-flex items-center gap-2 mt-10 bg-ink text-[#0A0C11] text-[15px] font-medium px-8 py-4 rounded-full hover:brightness-90 transition">
+                Join the choir <HugeiconsIcon icon={ArrowRight02Icon} size={17} />
+              </Link>
+            </Reveal>
+          </section>
 
         </div>
       </main>
