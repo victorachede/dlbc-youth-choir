@@ -15,7 +15,6 @@ export default async function AdminDashboardPage() {
   return (
     <div className="flex flex-col gap-10">
       <div>
-        <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-2">Materials</p>
         <h1 className="font-display font-semibold text-2xl text-ink">Upload New Material</h1>
       </div>
 
@@ -27,7 +26,7 @@ export default async function AdminDashboardPage() {
         </h2>
         <div className="flex flex-col gap-2">
           {materials.map((m) => (
-            <div key={m.id} className="flex items-center gap-4 border border-border rounded-sm px-4 py-3 bg-surface">
+            <div key={m.id} className="flex items-center gap-4 border border-border rounded-2xl px-4 py-3 bg-surface">
               <div className="w-9 h-9 rounded-full border border-blue/30 flex items-center justify-center shrink-0">
                 {m.category === 'audio' ? (
                   <HugeiconsIcon icon={FileMusicIcon} size={14} className="text-blue" />

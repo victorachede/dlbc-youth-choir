@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
-import Nav from '@/components/Nav'
-import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
+import Link from 'next/link'
+import Page, { card, ghost } from '@/components/Page'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Calendar03Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons'
 import { getUpcomingEvents, eventParts } from '@/lib/db'
 
 export const revalidate = 60
@@ -18,73 +20,42 @@ export default async function EventsPage() {
   const [next, ...rest] = events
 
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-
-        {/* ── HERO — the next event pulled out front, data-first rather
-            than atmospheric (the other heroes lean on photo/color/motion;
-            this one leans on being immediately useful). ── */}
-        <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 border-b border-border">
-          <div className="max-w-3xl mx-auto px-6 sm:px-10 text-center">
-            <Reveal delay={0.05}>
-              <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-10">
-                Events
-              </h1>
-            </Reveal>
-
-            {!next && (
-              <p className="text-ink-muted text-[15px]">No events on the calendar right now. New dates are on the way, check back soon.</p>
-            )}
-            {next && <Reveal delay={0.1}>
-              <div className="inline-flex items-center gap-6 sm:gap-8 border border-blue rounded-sm px-6 sm:px-10 py-6 sm:py-8 bg-blue-faint">
-                <div className="text-center shrink-0">
-                  <span className="font-display text-4xl sm:text-5xl text-blue block leading-none">{next.day}</span>
-                  <span className="text-[11px] tracking-[0.2em] uppercase text-blue/70">{next.month}</span>
+    <Page first="Come and" second="be there." note="Services, rehearsals and concerts. Details can change closer to the date.">
+      {!next && (
+        <div className={`${card} p-6`}>
+          <span className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-5"><HugeiconsIcon icon={Calendar03Icon} size={22} /></span>
+          <p className="text-[17px] text-white/75">New dates are on the way. Check back soon.</p>
+          <Link href="/live" className={`${ghost} mt-6`}>Watch live <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></Link>
+        </div>
+      )}
+      {next && (
+        <Reveal>
+          <div className="rounded-3xl bg-ink text-[#0A0C11] p-7 sm:p-10">
+            <p className="font-display font-bold text-[5rem] leading-none">{next.day}</p>
+            <p className="text-[18px] mt-1">{next.month}</p>
+            <h2 className="font-display font-bold text-[28px] leading-tight mt-8">{next.name}</h2>
+            <p className="text-[15px] opacity-70 mt-2">{next.location} &middot; {next.time}</p>
+          </div>
+        </Reveal>
+      )}
+      <ul className="mt-3 flex flex-col gap-2.5">
+        {rest.map((event, i) => (
+          <li key={event.id}>
+            <Reveal delay={i * 0.05}>
+              <div className={`${card} flex items-center gap-5 p-5`}>
+                <div className="text-center w-14 shrink-0">
+                  <span className="font-display font-bold text-[2rem] block leading-none">{event.day}</span>
+                  <span className="text-[13px] text-white/50">{event.month}</span>
                 </div>
-                <div className="text-left border-l border-blue/25 pl-6 sm:pl-8">
-                  <p className="text-[10px] tracking-[0.2em] uppercase text-ink-dim mb-1.5">Up Next</p>
-                  <h2 className="font-display text-lg sm:text-xl text-ink mb-1">{next.name}</h2>
-                  <p className="text-[13px] text-ink-muted">{next.location} &middot; {next.time}</p>
+                <div className="min-w-0">
+                  <h3 className="font-display font-semibold text-[17px]">{event.name}</h3>
+                  <p className="text-[13px] text-white/50 mt-0.5">{event.location} &middot; {event.time}</p>
                 </div>
               </div>
-            </Reveal>}
-          </div>
-        </section>
-
-        <div className="max-w-3xl mx-auto px-6 sm:px-10 pb-24 pt-16">
-
-          {rest.length > 0 && <Reveal>
-            <p className="text-[11px] tracking-[0.2em] uppercase text-ink-dim mb-6">Also Coming Up</p>
-          </Reveal>}
-
-          <div className="flex flex-col gap-3">
-            {rest.map((event, i) => (
-              <Reveal key={event.id} delay={i * 0.05}>
-                <div className="flex items-center gap-6 border border-border rounded-sm px-6 py-6 hover:border-blue-dim transition-colors">
-                  <div className="text-center shrink-0 border-r border-border pr-6">
-                    <span className="font-display text-2xl text-blue block leading-none">{event.day}</span>
-                    <span className="text-[10px] tracking-[0.2em] uppercase text-ink-dim">{event.month}</span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-display text-[16px] text-ink mb-1">{event.name}</h3>
-                    <p className="text-[12.5px] text-ink-dim">{event.location}</p>
-                  </div>
-                  <div className="text-[12.5px] text-ink-muted shrink-0">{event.time}</div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={0.3}>
-            <p className="text-center text-[12px] text-ink-dim mt-10">
-              Event details may change closer to the date — check back for updates.
-            </p>
-          </Reveal>
-
-        </div>
-      </main>
-      <Footer />
-    </>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </Page>
   )
 }

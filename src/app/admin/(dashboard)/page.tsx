@@ -18,14 +18,13 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
   const branches = [...new Set(all.map((a) => a.branch))]
 
   const chip = (href: string, label: string, on: boolean) => (
-    <Link key={label} href={href} className={`text-[12px] px-3 py-1.5 rounded-full border ${on ? 'border-red text-ink' : 'border-border text-ink-muted hover:border-blue-dim'}`}>{label}</Link>
+    <Link key={label} href={href} className={`text-[13px] capitalize px-4 py-2 rounded-full border ${on ? 'bg-ink border-ink text-[#0A0C11]' : 'border-border text-ink-muted hover:border-blue-dim'}`}>{label}</Link>
   )
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-2">Applications</p>
           <h1 className="font-display font-bold text-3xl text-ink">{all.length} {all.length === 1 ? 'person has' : 'people have'} applied</h1>
         </div>
         <a href="/admin/applications/export" className="inline-flex items-center gap-2 text-[13px] text-blue border border-border rounded-full px-4 py-2 hover:border-blue-dim">
@@ -35,9 +34,9 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {['new', 'contacted', 'accepted', 'declined'].map((s) => (
-          <div key={s} className="border border-border rounded-sm p-4">
+          <div key={s} className="border border-border rounded-2xl p-4">
             <p className="font-display text-2xl text-ink">{count(s)}</p>
-            <p className="text-[11px] tracking-[0.2em] uppercase text-ink-dim">{s}</p>
+            <p className="text-[13px] capitalize text-ink-dim">{s}</p>
           </div>
         ))}
       </div>

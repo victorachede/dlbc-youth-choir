@@ -8,7 +8,7 @@ import type { Application } from '@/lib/db'
 
 const STATUSES: Application['status'][] = ['new', 'contacted', 'accepted', 'declined']
 const TONE: Record<string, string> = {
-  new: 'bg-red text-white border-red',
+  new: 'bg-ink text-[#0A0C11] border-ink',
   contacted: 'bg-blue text-[#0A0C11] border-blue',
   accepted: 'bg-emerald-400 text-[#0A0C11] border-emerald-400',
   declined: 'bg-transparent text-ink-dim border-border',
@@ -21,7 +21,7 @@ export default function ApplicationCard({ a }: { a: Application }) {
   const when = new Date(a.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' })
 
   return (
-    <div className={`border border-border rounded-sm p-5 bg-surface ${pending ? 'opacity-70' : ''}`}>
+    <div className={`border border-border rounded-2xl p-5 bg-surface ${pending ? 'opacity-70' : ''}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="font-display text-[17px] text-ink">{a.name}</p>
@@ -54,7 +54,7 @@ export default function ApplicationCard({ a }: { a: Application }) {
           <button
             key={s}
             onClick={() => { setStatus(s); start(() => setApplicationStatus(a.id, s)) }}
-            className={`text-[11px] tracking-wide uppercase px-3 py-1.5 rounded-full border transition-colors ${
+            className={`text-[13px] capitalize px-4 py-2 rounded-full border transition-colors ${
               status === s ? TONE[s] : 'border-border text-ink-muted hover:border-blue-dim'
             }`}
           >

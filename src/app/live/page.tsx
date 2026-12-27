@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import Nav from '@/components/Nav'
-import Footer from '@/components/Footer'
-import Reveal from '@/components/Reveal'
+import Page from '@/components/Page'
+import PhotoReveal from '@/components/PhotoReveal'
+import Image from 'next/image'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { LiveStreaming02Icon } from '@hugeicons/core-free-icons'
-import { SiFacebook } from 'react-icons/si'
 
 export const metadata: Metadata = {
   title: 'Live',
@@ -19,55 +18,32 @@ const FACEBOOK_PAGE_URL = ''
 
 export default function LivePage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 px-6 text-center">
-          <Reveal delay={0.05}>
-            <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-4">Watch Live</h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="text-ink-muted text-[15px] leading-relaxed max-w-md mx-auto">
-              Can&apos;t make it in person? Join us here whenever we&apos;re streaming a service live.
-            </p>
-          </Reveal>
-        </section>
-
-        <div className="max-w-2xl mx-auto px-6 sm:px-10 pb-24">
-          {FACEBOOK_PAGE_URL ? (
-            <Reveal delay={0.15}>
-              <div className="rounded-sm overflow-hidden border border-border">
-                <iframe
-                  title="Live stream"
-                  src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(
-                    FACEBOOK_PAGE_URL
-                  )}&tabs=videos&width=640&height=720&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false`}
-                  width="100%"
-                  height="720"
-                  style={{ border: 'none', overflow: 'hidden', display: 'block' }}
-                  scrolling="no"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            </Reveal>
-          ) : (
-            <Reveal delay={0.15}>
-              <div className="border border-border rounded-sm py-16 px-8 text-center bg-surface">
-                <div className="w-12 h-12 rounded-full border border-blue/30 flex items-center justify-center mx-auto mb-5">
-                  <SiFacebook size={16} className="text-blue" />
-                </div>
-                <p className="font-display text-[16px] text-ink mb-2">Not Streaming Right Now</p>
-                <p className="text-ink-muted text-[14px] leading-relaxed max-w-xs mx-auto">
-                  We stream services live on Facebook. Check back during service times, or follow our page
-                  to get notified the moment we go live.
-                </p>
-              </div>
-            </Reveal>
-          )}
+    <Page first="Watch" second="live." note="Can't make it in person? We stream services on Facebook.">
+      {FACEBOOK_PAGE_URL ? (
+        <div className="rounded-3xl overflow-hidden ring-1 ring-white/10">
+          <iframe
+            title="Live stream"
+            src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FACEBOOK_PAGE_URL)}&tabs=videos&width=640&height=720&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false`}
+            width="100%"
+            height="720"
+            style={{ border: 'none', overflow: 'hidden', display: 'block' }}
+            scrolling="no"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+          />
         </div>
-      </main>
-      <Footer />
-    </>
+      ) : (
+        <PhotoReveal>
+          <div className="relative aspect-[4/5] sm:aspect-[16/10] rounded-3xl overflow-hidden ring-1 ring-white/10">
+            <Image src="/photos/cameraman.jpg" alt="A cameraman recording a service" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C11] via-[#0A0C11]/30 to-transparent" />
+            <div className="absolute inset-x-6 bottom-6">
+              <p className="inline-flex items-center gap-2 font-display font-bold text-[24px]"><HugeiconsIcon icon={LiveStreaming02Icon} size={24} /> Not live right now</p>
+              <p className="mt-2 text-[14px] text-white/70">Check back during service times.</p>
+            </div>
+          </div>
+        </PhotoReveal>
+      )}
+    </Page>
   )
 }

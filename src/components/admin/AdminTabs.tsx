@@ -19,7 +19,7 @@ export default function AdminTabs() {
           key={t.href}
           href={t.href}
           className={`py-3 text-[13px] whitespace-nowrap border-b-2 -mb-px transition-colors ${
-            pathname === t.href ? 'border-red text-ink' : 'border-transparent text-ink-muted hover:text-ink'
+            pathname === t.href ? 'border-white text-ink' : 'border-transparent text-ink-muted hover:text-ink'
           }`}
         >
           {t.label}

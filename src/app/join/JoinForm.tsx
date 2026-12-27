@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
+import Page from '@/components/Page'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Tick02Icon, Loading03Icon } from '@hugeicons/core-free-icons'
 import { submitApplication } from './actions'
@@ -67,59 +68,44 @@ export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) 
   }
 
   return (
-    <>
-      <Nav />
-      <main className="flex-1 pt-32 sm:pt-40">
-        <div className="max-w-xl mx-auto px-6 sm:px-10 pb-24">
-
-          <Reveal delay={0.05}>
-            <h1 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-4 text-center">
-              Join the Choir
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="text-ink-muted text-[15px] leading-relaxed text-center mb-14">
-              We welcome every voice — trained or untrained. What matters is a heart for worship.
-            </p>
-          </Reveal>
-
+    <Page first="Add your" second="voice." note="Trained or untrained, every voice is welcome. What matters is a heart for worship.">
           <Reveal delay={0.15}>
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <div>
-                <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Full Name</label>
+                <label className="block text-[13px] text-white/60 mb-2">Full Name</label>
                 <input
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full bg-surface border border-border rounded-sm px-4 py-3 text-[14px] text-ink outline-none focus:border-blue transition-colors"
+                  className="w-full bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-4 text-[16px] text-white outline-none focus:border-white/60 transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Phone Number</label>
+                  <label className="block text-[13px] text-white/60 mb-2">Phone Number</label>
                   <input
                     required
                     type="tel"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full bg-surface border border-border rounded-sm px-4 py-3 text-[14px] text-ink outline-none focus:border-blue transition-colors"
+                    className="w-full bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-4 text-[16px] text-white outline-none focus:border-white/60 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Email (optional)</label>
+                  <label className="block text-[13px] text-white/60 mb-2">Email (optional)</label>
                   <input
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full bg-surface border border-border rounded-sm px-4 py-3 text-[14px] text-ink outline-none focus:border-blue transition-colors"
+                    className="w-full bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-4 text-[16px] text-white outline-none focus:border-white/60 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Branch</label>
+                <label className="block text-[13px] text-white/60 mb-2">Branch</label>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Branch">
                   {BRANCHES.map((b) => {
                     const active = form.branch === b
@@ -130,10 +116,10 @@ export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) 
                         role="radio"
                         aria-checked={active}
                         onClick={() => { setForm({ ...form, branch: b }); setBranchError(false) }}
-                        className={`px-4 py-2.5 rounded-full text-[13px] border transition-colors ${
+                        className={`px-5 py-3 rounded-full text-[14px] border transition-colors ${
                           active
                             ? 'bg-ink border-ink text-[#0A0C11]'
-                            : 'bg-surface border-border text-ink-muted hover:border-blue-dim'
+                            : 'bg-white/[0.04] border-white/10 text-white/70 hover:border-white/40'
                         }`}
                       >
                         {b}
@@ -147,7 +133,7 @@ export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) 
               </div>
 
               <div>
-                <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Voice Part</label>
+                <label className="block text-[13px] text-white/60 mb-2">Voice Part</label>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Voice Part">
                   {VOICE_PARTS.map((v) => {
                     const active = form.voicePart === v
@@ -158,10 +144,10 @@ export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) 
                         role="radio"
                         aria-checked={active}
                         onClick={() => { setForm({ ...form, voicePart: v }); setVoicePartError(false) }}
-                        className={`px-4 py-2.5 rounded-full text-[13px] border transition-colors ${
+                        className={`px-5 py-3 rounded-full text-[14px] border transition-colors ${
                           active
                             ? 'bg-ink border-ink text-[#0A0C11]'
-                            : 'bg-surface border-border text-ink-muted hover:border-blue-dim'
+                            : 'bg-white/[0.04] border-white/10 text-white/70 hover:border-white/40'
                         }`}
                       >
                         {v}
@@ -175,29 +161,29 @@ export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) 
               </div>
 
               <div>
-                <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Musical Experience (optional)</label>
+                <label className="block text-[13px] text-white/60 mb-2">Musical Experience (optional)</label>
                 <input
                   value={form.experience}
                   onChange={(e) => setForm({ ...form, experience: e.target.value })}
                   placeholder="e.g. sang in school choir, no formal training, plays piano"
-                  className="w-full bg-surface border border-border rounded-sm px-4 py-3 text-[14px] text-ink outline-none focus:border-blue transition-colors placeholder:text-ink-dim"
+                  className="w-full bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-4 text-[16px] text-white outline-none focus:border-white/60 transition-colors placeholder:text-ink-dim"
                 />
               </div>
 
               <div>
-                <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Why do you want to join? (optional)</label>
+                <label className="block text-[13px] text-white/60 mb-2">Why do you want to join? (optional)</label>
                 <textarea
                   rows={4}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full bg-surface border border-border rounded-sm px-4 py-3 text-[14px] text-ink outline-none focus:border-blue transition-colors resize-none"
+                  className="w-full bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-4 text-[16px] text-white outline-none focus:border-white/60 transition-colors resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2 bg-ink text-[#0A0C11] text-[13px] tracking-wide font-medium px-6 py-3.5 rounded-sm hover:brightness-90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                className="mt-2 bg-ink text-[#0A0C11] text-[15px] font-medium px-6 py-4 rounded-full hover:brightness-90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>
@@ -209,10 +195,6 @@ export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) 
               </button>
             </form>
           </Reveal>
-
-        </div>
-      </main>
-      <Footer />
-    </>
+    </Page>
   )
 }

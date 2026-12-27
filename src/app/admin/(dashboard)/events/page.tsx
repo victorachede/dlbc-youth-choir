@@ -11,7 +11,6 @@ export default async function AdminEventsPage() {
   return (
     <div className="flex flex-col gap-10">
       <div>
-        <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-2">Events</p>
         <h1 className="font-display font-bold text-3xl text-ink">Add an event</h1>
         <p className="text-[13px] text-ink-muted mt-2">It shows on the Home and Events pages within a minute.</p>
       </div>
@@ -21,7 +20,7 @@ export default async function AdminEventsPage() {
           const p = eventParts(e.starts_at)
           const past = new Date(e.starts_at).getTime() < now
           return (
-            <div key={e.id} className={`flex items-center gap-4 border border-border rounded-sm px-4 py-3 bg-surface ${past ? 'opacity-50' : ''}`}>
+            <div key={e.id} className={`flex items-center gap-4 border border-border rounded-2xl px-4 py-3 bg-surface ${past ? 'opacity-50' : ''}`}>
               <div className="text-center w-12 shrink-0">
                 <span className="font-display text-xl text-blue block leading-none">{p.day}</span>
                 <span className="text-[10px] tracking-[0.2em] uppercase text-ink-dim">{p.month}</span>

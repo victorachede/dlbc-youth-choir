@@ -1,6 +1,6 @@
 import { getUpcomingEvents, eventParts } from '@/lib/db'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, GuitarIcon, MusicNote01Icon, PlayIcon, Calendar03Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, GuitarIcon, MusicNote01Icon, Calendar03Icon } from '@hugeicons/core-free-icons'
 import Link from 'next/link'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
@@ -67,7 +67,7 @@ export default async function HomePage() {
                     Join the choir
                   </Link>
                   <Link href="/music" className="border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
-                    Listen now
+                    Our songs
                   </Link>
                 </div>
               </div>
@@ -206,7 +206,7 @@ export default async function HomePage() {
                     <p className="text-[14px] text-white/65 mt-1">{TRACKS[0].meta}</p>
                   </div>
                   <span className="w-14 h-14 shrink-0 rounded-full bg-ink text-[#0A0C11] flex items-center justify-center">
-                    <HugeiconsIcon icon={PlayIcon} size={22} fill="currentColor" />
+                    <HugeiconsIcon icon={ArrowRight02Icon} size={22} />
                   </span>
                 </div>
               </Link>
@@ -217,7 +217,7 @@ export default async function HomePage() {
                   <li>
                     <Link href="/music" className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-colors p-4">
                       <span className="w-11 h-11 shrink-0 rounded-full bg-white/10 group-hover:bg-ink group-hover:text-[#0A0C11] flex items-center justify-center transition-colors">
-                        <HugeiconsIcon icon={PlayIcon} size={16} fill="currentColor" />
+                        <HugeiconsIcon icon={MusicNote01Icon} size={18} />
                       </span>
                       <span className="min-w-0">
                         <span className="block font-display font-medium text-[17px] leading-snug truncate">{t.title}</span>
@@ -230,7 +230,7 @@ export default async function HomePage() {
             </ol>
             <Reveal delay={0.1}>
               <Link href="/music" className="inline-flex items-center gap-2 mt-8 border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
-                Hear more <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
+                All songs <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
               </Link>
             </Reveal>
           </div>
