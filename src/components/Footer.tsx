@@ -12,6 +12,8 @@ const LINKS = [
   { href: '/blog', label: 'Blog' },
   { href: '/join', label: 'Join' },
   { href: '/status', label: 'Status' },
+  { href: '/members/login', label: 'Sign in' },
+  { href: '/admin/login', label: 'Leaders\u2019 dashboard' },
 ]
 
 // TODO: replace href: '#' with real profile/channel URLs as they become available.

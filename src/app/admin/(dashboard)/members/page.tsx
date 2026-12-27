@@ -1,6 +1,7 @@
 import { getDb } from '@/lib/db'
 import { requireAdmin } from '@/lib/admin-auth'
 import { approveMember, removeMember, setLeader, setRole } from '@/app/members/actions'
+import ResetLink from '@/components/admin/ResetLink'
 import ConfirmButton from '@/components/admin/ConfirmButton'
 
 export const dynamic = 'force-dynamic'
@@ -42,6 +43,7 @@ export default async function MembersPage() {
                   <button className="text-[13px] px-5 py-2 rounded-full border border-border text-ink">{m.is_leader ? 'Not a leader' : 'Make leader'}</button>
                 </form>
               )}
+              <ResetLink kind="member" id={m.id} phone={m.phone} />
               <ConfirmButton ask={`Remove ${m.name}'s account?`} action={removeMember.bind(null, m.id)} />
             </div>
           </div>

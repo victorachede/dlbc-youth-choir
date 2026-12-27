@@ -48,7 +48,7 @@ export default function Nav() {
           </span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-9">
+        <ul className="hidden md:flex items-center gap-5 lg:gap-9">
           {LINKS.map((link) => (
             <li key={link.href}>
               <Link
@@ -61,6 +61,9 @@ export default function Nav() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/members/login" className="text-[13px] tracking-wide text-white underline underline-offset-4">Sign in</Link>
+          </li>
           <li>
             <Link
               href="/join"
@@ -103,13 +106,17 @@ export default function Nav() {
                 </motion.li>
               ))}
             </ul>
-            <Link
-              href="/join"
-              onClick={() => setOpen(false)}
-              className="mt-10 self-start bg-ink text-[#0A0C11] text-[15px] font-medium px-7 py-3.5 rounded-full"
-            >
-              Join the choir
-            </Link>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/join" onClick={() => setOpen(false)} className="bg-ink text-[#0A0C11] text-[15px] font-medium px-7 py-3.5 rounded-full">
+                Join the choir
+              </Link>
+              <Link href="/members/login" onClick={() => setOpen(false)} className="border border-white/30 text-white text-[15px] font-medium px-7 py-3.5 rounded-full">
+                Sign in
+              </Link>
+              <Link href="/materials" onClick={() => setOpen(false)} className="border border-white/30 text-white text-[15px] font-medium px-7 py-3.5 rounded-full">
+                Materials
+              </Link>
+            </div>
             <p className="mt-10 text-[12px] text-white/40">Makurdi, Benue State, Nigeria</p>
           </motion.div>
         )}
