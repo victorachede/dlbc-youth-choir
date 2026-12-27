@@ -90,34 +90,31 @@ export default async function HomePage() {
         </div>
 
         {/* ── WHO WE ARE ── */}
-        <section className="py-24 sm:py-36 px-6 sm:px-10">
+        <section className="py-16 sm:py-28 px-6 sm:px-10">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-24 items-center">
             <div>
-              <Reveal><p className={`${eyebrow} text-red mb-5`}>Who we are</p></Reveal>
               <Reveal delay={0.05}>
                 <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.4rem)]">
                   More than music.<br /><span className="font-accent italic font-normal text-white/55">A ministry.</span>
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="mt-8 text-white/65 text-[16px] sm:text-[17px] leading-[1.8] max-w-lg font-normal">
-                  The DLBC Makurdi Youth Choir is a Spirit-led worship ministry born out of a hunger for authentic
-                  praise. Young voices committed to excellence in worship, discipleship in community, and the glory
-                  of God in every note.
+                <p className="mt-6 text-white/70 text-[17px] sm:text-[18px] leading-relaxed max-w-md font-normal">
+                  Young voices in Makurdi, committed to worship, discipleship and the glory of God in every note.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
-                <dl className="mt-12 grid grid-cols-3 gap-6 max-w-lg">
+                <dl className="mt-10 grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] max-w-lg">
                   {[['460+', 'Members'], ['5+', 'Years'], ['100+', 'Performances']].map(([n, l]) => (
-                    <div key={l} className="border-t border-white/15 pt-4 flex flex-col-reverse justify-end">
-                      <dt className="order-2 text-[11px] tracking-[0.2em] uppercase text-white/45 mt-1">{l}</dt>
-                      <dd className="font-display font-semibold text-[clamp(1.9rem,4vw,2.8rem)] leading-none">{n}</dd>
+                    <div key={l} className="flex flex-col-reverse items-center px-2 py-5">
+                      <dt className="text-[12px] text-white/50 mt-2">{l}</dt>
+                      <dd className="font-display font-bold text-[clamp(1.75rem,4vw,2.6rem)] leading-none">{n}</dd>
                     </div>
                   ))}
                 </dl>
               </Reveal>
               <Reveal delay={0.2}>
-                <Link href="/about" className="inline-flex items-center gap-2 mt-10 text-[14px] text-white border-b border-white/30 pb-1 hover:border-white transition-colors">
+                <Link href="/about" className="inline-flex items-center gap-2 mt-8 border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
                   Read our story <span aria-hidden="true">→</span>
                 </Link>
               </Reveal>
