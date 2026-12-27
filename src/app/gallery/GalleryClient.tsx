@@ -29,9 +29,33 @@ const PHOTOS = [
   { src: '/photos/choir-lineup-boys.jpg', caption: 'Standing in Order', aspect: '3/2' },
 ]
 
+// December retreat, 2026. Wide shots take the full row; tall ones sit two to a row.
+const RETREAT = [
+  { src: '/photos/retreat-2026/18.jpg', caption: 'Strings', shape: 'w' },
+  { src: '/photos/retreat-2026/20.jpg', caption: 'The choir in song', shape: 't' },
+  { src: '/photos/retreat-2026/05.jpg', caption: 'Keeping time', shape: 't' },
+  { src: '/photos/retreat-2026/17.jpg', caption: 'Brass', shape: 'w' },
+  { src: '/photos/retreat-2026/11.jpg', caption: 'Conducting', shape: 'w' },
+  { src: '/photos/retreat-2026/04.jpg', caption: 'Trumpet solo', shape: 't' },
+  { src: '/photos/retreat-2026/10.jpg', caption: 'Trumpets', shape: 't' },
+  { src: '/photos/retreat-2026/15.jpg', caption: 'Violin duet', shape: 'w' },
+  { src: '/photos/retreat-2026/02.jpg', caption: 'Sharing a word', shape: 'w' },
+  { src: '/photos/retreat-2026/07.jpg', caption: 'Leading the song', shape: 't' },
+  { src: '/photos/retreat-2026/06.jpg', caption: 'Before the song', shape: 't' },
+  { src: '/photos/retreat-2026/14.jpg', caption: 'Violins', shape: 'w' },
+  { src: '/photos/retreat-2026/09.jpg', caption: 'Listening', shape: 'w' },
+  { src: '/photos/retreat-2026/08.jpg', caption: 'A quiet moment', shape: 't' },
+  { src: '/photos/retreat-2026/19.jpg', caption: 'Singing along', shape: 't' },
+  { src: '/photos/retreat-2026/03.jpg', caption: 'On the trumpet', shape: 'w' },
+  { src: '/photos/retreat-2026/12.jpg', caption: 'Retreat songs', shape: 'w' },
+  { src: '/photos/retreat-2026/13.jpg', caption: 'On the keys', shape: 'w' },
+  { src: '/photos/retreat-2026/01.jpg', caption: 'Between sessions', shape: 'w' },
+  { src: '/photos/retreat-2026/16.jpg', caption: 'Two keyboards', shape: 's' },
+]
+
 // One shared list so the lightbox can step through every photo on the page,
 // hero mosaic included, regardless of which grid it was clicked from.
-const ALL_PHOTOS = [...HERO_PHOTOS, ...PHOTOS]
+const ALL_PHOTOS = [...RETREAT, ...HERO_PHOTOS, ...PHOTOS]
 
 export default function GalleryClient() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
@@ -39,8 +63,30 @@ export default function GalleryClient() {
   return (
     <>
       <Page first="Moments" second="we kept." note="Worship, fellowship and life together. Tap a photo to open it.">
+        <h2 className="font-display font-semibold text-[28px] mb-1">December Retreat</h2>
+        <p className="text-[15px] text-white/55 mb-5">2026</p>
         <div className="grid grid-cols-2 gap-2.5">
-          {ALL_PHOTOS.map((photo, i) => {
+          {RETREAT.map((photo, i) => {
+            const tall = photo.shape === 't'
+            return (
+              <PhotoReveal key={photo.src} className={tall ? '' : 'col-span-2'}>
+                <PhotoTile
+                  src={photo.src}
+                  alt={photo.caption}
+                  aspect={tall ? '2/3' : photo.shape === 's' ? '1/1' : '3/2'}
+                  sizes={tall ? '(min-width: 768px) 384px, 50vw' : '(min-width: 768px) 768px, 100vw'}
+                  className="rounded-2xl ring-1 ring-white/10"
+                  priority={i === 0}
+                  onClick={() => setOpenIndex(i)}
+                />
+              </PhotoReveal>
+            )
+          })}
+        </div>
+
+        <h2 className="font-display font-semibold text-[28px] mt-14 mb-5">Earlier</h2>
+        <div className="grid grid-cols-2 gap-2.5">
+          {[...HERO_PHOTOS, ...PHOTOS].map((photo, i) => {
             // Every fifth photo takes the full width.
             const wide = i % 5 === 0
             return (
@@ -51,8 +97,7 @@ export default function GalleryClient() {
                   aspect={wide ? '4/3' : '3/4'}
                   sizes={wide ? '(min-width: 768px) 768px, 100vw' : '(min-width: 768px) 384px, 50vw'}
                   className="rounded-2xl ring-1 ring-white/10"
-                  priority={i === 0}
-                  onClick={() => setOpenIndex(i)}
+                  onClick={() => setOpenIndex(RETREAT.length + i)}
                 />
               </PhotoReveal>
             )
