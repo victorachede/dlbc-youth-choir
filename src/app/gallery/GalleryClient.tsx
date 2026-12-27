@@ -39,7 +39,7 @@ const RETREAT = [
   { src: '/photos/retreat-2026/11.jpg', caption: 'Victor, conducting', shape: 'w' },
   { src: '/photos/retreat-2026/04.jpg', caption: 'Trumpet solo', shape: 't' },
   { src: '/photos/retreat-2026/10.jpg', caption: 'Trumpets', shape: 't' },
-  { src: '/photos/retreat-2026/15.jpg', caption: 'Victor, violin duet', shape: 'w' },
+  { src: '/photos/retreat-2026/15.jpg', caption: 'Victor and Godswill, violin duet', shape: 'w' },
   { src: '/photos/retreat-2026/02.jpg', caption: 'Sharing a word', shape: 'w' },
   { src: '/photos/retreat-2026/07.jpg', caption: 'Leading the song', shape: 't' },
   { src: '/photos/retreat-2026/06.jpg', caption: 'Before the song', shape: 't' },
