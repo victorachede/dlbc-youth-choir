@@ -27,9 +27,6 @@ export default function BranchesPage() {
       <Nav />
       <main className="flex-1">
         <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 px-6 text-center">
-          <Reveal>
-            <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">Where We Are</p>
-          </Reveal>
           <Reveal delay={0.05}>
             <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-4">Our Branches</h1>
           </Reveal>

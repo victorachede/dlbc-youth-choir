@@ -53,9 +53,6 @@ export default function AboutPage() {
         <section className="pt-32 sm:pt-40 pb-20 sm:pb-28 bg-surface border-b border-border overflow-hidden">
           <div className="max-w-5xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
-              <Reveal>
-                <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">Who We Are</p>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-8 leading-tight">
                   More Than Music.<br /><em className="font-accent italic font-normal text-blue">A Ministry.</em>
@@ -116,9 +113,6 @@ export default function AboutPage() {
 
           {/* ── STORY ── */}
           <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-10 sm:gap-16 mb-24 pt-16 border-t border-border">
-            <Reveal>
-              <p className="font-display text-[11px] tracking-[0.22em] uppercase text-blue">Our Story</p>
-            </Reveal>
             <div>
               <Reveal>
                 <h3 className="font-accent italic font-normal text-2xl sm:text-3xl text-ink mb-7 leading-snug">
@@ -151,9 +145,6 @@ export default function AboutPage() {
 
           {/* ── VALUES ── */}
           <div className="mb-24">
-            <Reveal>
-              <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4 text-center">What Drives Us</p>
-            </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-14 text-center">Our Core Values</h2>
             </Reveal>
@@ -186,9 +177,6 @@ export default function AboutPage() {
 
           {/* ── LEADERSHIP ── */}
           <div>
-            <Reveal>
-              <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">The Team</p>
-            </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-14">Leadership</h2>
             </Reveal>

@@ -27,9 +27,6 @@ export default async function EventsPage() {
             this one leans on being immediately useful). ── */}
         <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 border-b border-border">
           <div className="max-w-3xl mx-auto px-6 sm:px-10 text-center">
-            <Reveal>
-              <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">What&apos;s Coming</p>
-            </Reveal>
             <Reveal delay={0.05}>
               <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-ink mb-10">
                 Events

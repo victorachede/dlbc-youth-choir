@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { useSearchParams } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
@@ -12,9 +11,7 @@ import { submitApplication } from './actions'
 const VOICE_PARTS = ['Soprano', 'Alto', 'Tenor', 'Bass', 'Not sure yet']
 const BRANCHES = ['Makurdi', 'Guma', 'Konshisha', 'Wannune', 'Oju', 'Otukpo']
 
-export default function JoinForm() {
-  const searchParams = useSearchParams()
-  const branchFromUrl = searchParams.get('branch')
+export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) {
   const initialBranch = branchFromUrl && (BRANCHES as string[]).includes(branchFromUrl) ? branchFromUrl : ''
 
   const [form, setForm] = useState({ name: '', phone: '', email: '', branch: initialBranch, voicePart: '', experience: '', message: '' })
@@ -75,9 +72,6 @@ export default function JoinForm() {
       <main className="flex-1 pt-32 sm:pt-40">
         <div className="max-w-xl mx-auto px-6 sm:px-10 pb-24">
 
-          <Reveal>
-            <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4 text-center">Be Part of It</p>
-          </Reveal>
           <Reveal delay={0.05}>
             <h1 className="font-display font-semibold text-3xl sm:text-4xl text-ink mb-4 text-center">
               Join the Choir

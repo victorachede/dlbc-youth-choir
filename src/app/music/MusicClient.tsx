@@ -33,9 +33,6 @@ export default function MusicClient() {
         {/* ── HERO — solid brand block + waveform motif, the featured track ── */}
         <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-surface relative overflow-hidden">
           <div className="max-w-5xl mx-auto px-6 sm:px-10 text-center relative z-10">
-            <Reveal>
-              <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4">Our Sound</p>
-            </Reveal>
             <Reveal delay={0.05}>
               <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-5xl sm:text-6xl lg:text-7xl text-white mb-4">
                 Music

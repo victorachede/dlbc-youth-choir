@@ -1,11 +1,12 @@
 import { getUpcomingEvents, eventParts } from '@/lib/db'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, GuitarIcon, MusicNote01Icon, PlayIcon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, GuitarIcon, MusicNote01Icon, PlayIcon, Calendar03Icon } from '@hugeicons/core-free-icons'
 import Link from 'next/link'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
+import PhotoReveal from '@/components/PhotoReveal'
 import HeroMedia, { type HeroSlide } from '@/components/HeroMedia'
 
 // TODO: drop real footage into /public/hero once a video exists — the hero
@@ -35,7 +36,6 @@ const TRACKS = [
 ]
 
 
-const eyebrow = 'font-display text-[11px] tracking-[0.28em] uppercase'
 
 export const revalidate = 60
 
@@ -121,12 +121,12 @@ export default async function HomePage() {
                 </Link>
               </Reveal>
             </div>
-            <Reveal direction="right">
+            <PhotoReveal>
               <div className="relative aspect-[4/5] rounded-[28px] overflow-hidden ring-1 ring-white/10">
                 <Image src="/photos/duet-mics.jpg" alt="Choir members singing into microphones" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/60 via-transparent to-transparent" />
               </div>
-            </Reveal>
+            </PhotoReveal>
           </div>
         </section>
 
@@ -140,7 +140,7 @@ export default async function HomePage() {
             </Reveal>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
               {BAND.map((b, i) => (
-                <Reveal key={b.src} delay={i * 0.05} className={`${b.cls}`}>
+                <PhotoReveal key={b.src} delay={(i % 2) * 0.12} className={b.cls}>
                   <div className="relative h-full w-full rounded-2xl overflow-hidden ring-1 ring-white/10 group">
                     <Image src={b.src} alt={b.label} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     <span className="absolute left-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#0A0C11]/75 backdrop-blur px-3 py-1.5 text-[13px] font-medium">
@@ -148,7 +148,7 @@ export default async function HomePage() {
                       {b.label}
                     </span>
                   </div>
-                </Reveal>
+                </PhotoReveal>
               ))}
             </div>
             <Reveal delay={0.1}>
@@ -162,23 +162,20 @@ export default async function HomePage() {
         {/* ── LIFE TOGETHER ── */}
         <section className="bg-[#10131A] text-ink py-24 sm:py-36 px-6 sm:px-10">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
-            <Reveal>
+            <PhotoReveal>
               <div className="relative aspect-[4/5] sm:aspect-[5/4] rounded-[28px] overflow-hidden">
                 <Image src="/photos/group-photo-outdoor-colorful.jpg" alt="Choir members together outdoors" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               </div>
-            </Reveal>
+            </PhotoReveal>
             <div>
-              <Reveal><p className={`${eyebrow} text-red mb-5`}>Life together</p></Reveal>
               <Reveal delay={0.05}>
                 <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.2rem)]">
                   Not just rehearsals.<br /><span className="font-accent italic font-normal text-blue">Family.</span>
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="mt-8 text-ink-muted text-[16px] sm:text-[17px] leading-[1.8] max-w-lg font-normal">
-                  Beyond the stage, we do life together: small discipleship circles, fellowship evenings, and quiet
-                  check-ins that have nothing to do with music. You&apos;re joining people who will pray for you,
-                  show up for you, and grow with you.
+                <p className="mt-6 text-ink-muted text-[17px] sm:text-[18px] leading-relaxed max-w-md font-normal">
+                  People who pray for you, show up for you and grow with you, on and off the stage.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
@@ -199,9 +196,9 @@ export default async function HomePage() {
               </h2>
             </Reveal>
             {/* TODO: wire up real audio src once recordings are available */}
-            <Reveal delay={0.05}>
+            <PhotoReveal>
               <Link href="/music" className="group relative block aspect-[4/5] sm:aspect-[16/9] rounded-3xl overflow-hidden ring-1 ring-white/10">
-                <Image src="/photos/duet-mics.jpg" alt="" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/photos/blue-choir-formation.jpg" alt="" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C11] via-[#0A0C11]/20 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 flex items-end justify-between gap-4">
                   <div className="min-w-0">
@@ -213,7 +210,7 @@ export default async function HomePage() {
                   </span>
                 </div>
               </Link>
-            </Reveal>
+            </PhotoReveal>
             <ol className="mt-3 flex flex-col gap-2.5">
               {TRACKS.slice(1).map((t, i) => (
                 <Reveal key={t.title} delay={i * 0.06}>
@@ -240,31 +237,26 @@ export default async function HomePage() {
         </section>
 
         {/* ── EVENTS ── */}
-        <section className="pb-24 sm:pb-36 px-6 sm:px-10">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-14">
-              <div>
-                <Reveal><p className={`${eyebrow} text-red mb-5`}>What&apos;s coming</p></Reveal>
-                <Reveal delay={0.05}>
-                  <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.2rem,5vw,3.8rem)]">Upcoming events</h2>
-                </Reveal>
-              </div>
-              <Reveal delay={0.1}>
-                <Link href="/events" className="text-[14px] text-white border-b border-white/30 pb-1 hover:border-white transition-colors self-start sm:self-auto">
-                  See all events <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
-                </Link>
-              </Reveal>
-            </div>
+        <section className="pb-20 sm:pb-32 px-6 sm:px-10">
+          <div className="max-w-3xl mx-auto">
+            <Reveal>
+              <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.4rem)] mb-8 sm:mb-12">
+                Come and<br /><span className="font-accent italic font-normal text-white/55">be there.</span>
+              </h2>
+            </Reveal>
             <div className="grid gap-3 sm:gap-4">
               {events.length === 0 && (
-                <p className="text-[14px] text-white/50">New dates are on the way. Check back soon.</p>
+                <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  <span className="w-11 h-11 shrink-0 rounded-full bg-white/10 flex items-center justify-center"><HugeiconsIcon icon={Calendar03Icon} size={20} /></span>
+                  <p className="text-[15px] text-white/70">New dates are on the way. Check back soon.</p>
+                </div>
               )}
               {events.map((e, i) => (
                 <Reveal key={e.id} delay={i * 0.06}>
                   <div className="flex items-center gap-5 sm:gap-8 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 px-5 sm:px-8 py-5 sm:py-6">
                     <div className="text-center shrink-0 w-14">
                       <span className="font-display font-semibold text-[2rem] leading-none block">{e.day}</span>
-                      <span className="text-[11px] tracking-[0.22em] uppercase text-red">{e.month}</span>
+                      <span className="text-[13px] text-red">{e.month}</span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="font-display text-[1.1rem] sm:text-[1.3rem] leading-snug">{e.name}</h3>
@@ -275,6 +267,11 @@ export default async function HomePage() {
                 </Reveal>
               ))}
             </div>
+            <Reveal delay={0.1}>
+              <Link href="/events" className="inline-flex items-center gap-2 mt-8 border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
+                See all events <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
+              </Link>
+            </Reveal>
           </div>
         </section>
 
@@ -283,7 +280,6 @@ export default async function HomePage() {
           <Image src="/photos/choir-doorway-wide.jpg" alt="" fill sizes="100vw" className="object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0C11] via-[#0A0C11]/55 to-[#0A0C11]" />
           <div className="relative max-w-3xl mx-auto text-center">
-            <Reveal><p className={`${eyebrow} text-white/70 mb-6`}>Be part of it</p></Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display font-semibold leading-[1] tracking-tight text-[clamp(2.8rem,8vw,6rem)]">
                 Ready to add<br /><span className="font-accent italic font-normal text-white/75">your voice?</span>
