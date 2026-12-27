@@ -4,7 +4,7 @@ import MusicClient from './MusicClient'
 export const metadata: Metadata = {
   title: 'Music',
   description:
-    'Listen to live worship recordings from the DLBC Youth Choir Makurdi — Sunday services, concerts, and special programs, sung as they happened.',
+    'Worship from the DLBC Youth Choir Makurdi. Recordings are on the way.',
 }
 
 export default function MusicPage() {

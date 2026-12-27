@@ -31,14 +31,6 @@ const BAND = [
   { src: '/photos/keyboard-trio.jpg', label: 'Keys', icon: MusicNote01Icon, cls: 'aspect-square sm:aspect-[4/3]' },
 ]
 
-const TRACKS = [
-  { title: 'Hallelujah (Live)', meta: 'Sunday Service — 2026' },
-  { title: 'Great Is Thy Faithfulness', meta: 'Easter Special — 2026' },
-  { title: 'We Worship You', meta: 'Christmas Concert — 2025' },
-]
-
-
-
 export const revalidate = 60
 
 export default async function HomePage() {
@@ -197,15 +189,13 @@ export default async function HomePage() {
                 Hear us<br /><span className="font-accent italic font-normal text-white/55">worship.</span>
               </h2>
             </Reveal>
-            {/* TODO: wire up real audio src once recordings are available */}
             <PhotoReveal>
               <Link href="/music" className="group relative block aspect-[4/5] sm:aspect-[16/9] rounded-3xl overflow-hidden ring-1 ring-white/10">
                 <Image src="/photos/blue-choir-formation.jpg" alt="" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C11] via-[#0A0C11]/20 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 flex items-end justify-between gap-4">
                   <div className="min-w-0">
-                    <h3 className="font-display font-bold text-[26px] sm:text-[34px] leading-tight">{TRACKS[0].title}</h3>
-                    <p className="text-[14px] text-white/65 mt-1">{TRACKS[0].meta}</p>
+                    <h3 className="font-display font-bold text-[26px] sm:text-[34px] leading-tight">Recordings are on the way</h3>
                   </div>
                   <span className="w-14 h-14 shrink-0 rounded-full bg-ink text-[#0A0C11] flex items-center justify-center">
                     <HugeiconsIcon icon={ArrowRight02Icon} size={22} />
@@ -213,26 +203,9 @@ export default async function HomePage() {
                 </div>
               </Link>
             </PhotoReveal>
-            <ol className="mt-3 flex flex-col gap-2.5">
-              {TRACKS.slice(1).map((t, i) => (
-                <Reveal key={t.title} delay={i * 0.06}>
-                  <li>
-                    <Link href="/music" className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-colors p-4">
-                      <span className="w-11 h-11 shrink-0 rounded-full bg-white/10 group-hover:bg-ink group-hover:text-[#0A0C11] flex items-center justify-center transition-colors">
-                        <HugeiconsIcon icon={MusicNote01Icon} size={18} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-display font-medium text-[17px] leading-snug truncate">{t.title}</span>
-                        <span className="block text-[13px] text-white/50 mt-0.5">{t.meta}</span>
-                      </span>
-                    </Link>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
             <Reveal delay={0.1}>
               <Link href="/music" className="inline-flex items-center gap-2 mt-8 border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
-                All songs <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
+                Our music <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
               </Link>
             </Reveal>
           </div>

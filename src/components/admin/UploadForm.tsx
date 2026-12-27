@@ -20,7 +20,7 @@ export default function UploadForm() {
         <input
           required
           name="title"
-          placeholder="e.g. Hallelujah (Live) — Soprano Part"
+          placeholder="e.g. Song title — Soprano part"
           className="w-full bg-surface border border-border rounded-2xl px-4 py-3.5 text-[16px] text-ink outline-none focus:border-blue transition-colors placeholder:text-ink-dim"
         />
       </div>
