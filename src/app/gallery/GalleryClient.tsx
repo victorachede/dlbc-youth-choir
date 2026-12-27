@@ -54,7 +54,7 @@ const RETREAT = [
   { src: '/photos/retreat-2026/15.jpg', caption: 'Victor and Godswill, violin duet', shape: 'w' },
   { src: '/photos/retreat-2026/02.jpg', caption: 'Sharing a word', shape: 'w' },
   { src: '/photos/retreat-2026/07.jpg', caption: 'Leading the song', shape: 't' },
-  { src: '/photos/retreat-2026/06.jpg', caption: 'Before the song', shape: 't' },
+  { src: '/photos/retreat-2026/06.jpg', caption: 'Emma Igoche, before the song', shape: 't' },
   { src: '/photos/retreat-2026/14.jpg', caption: 'Violins', shape: 'w' },
   { src: '/photos/retreat-2026/09.jpg', caption: 'Listening', shape: 'w' },
   { src: '/photos/retreat-2026/08.jpg', caption: 'A quiet moment', shape: 't' },
@@ -62,7 +62,7 @@ const RETREAT = [
   { src: '/photos/retreat-2026/03.jpg', caption: 'On the trumpet', shape: 'w' },
   { src: '/photos/retreat-2026/12.jpg', caption: 'Retreat songs', shape: 'w' },
   { src: '/photos/retreat-2026/13.jpg', caption: 'On the keys', shape: 'w' },
-  { src: '/photos/retreat-2026/01.jpg', caption: 'Between sessions', shape: 'w' },
+  { src: '/photos/retreat-2026/01.jpg', caption: 'Pastor Ezekiel Ode with Mrs Isaac Success, former youth choir leader', shape: 'w' },
   { src: '/photos/retreat-2026/16.jpg', caption: 'Two keyboards', shape: 's' },
 ]
 
