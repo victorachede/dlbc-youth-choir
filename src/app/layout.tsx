@@ -1,3 +1,4 @@
+import NowPlaying from '@/components/NowPlaying'
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
@@ -54,7 +55,10 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col overflow-x-hidden">{children}</body>
+      <body className="min-h-full flex flex-col overflow-x-hidden">
+        {children}
+        <NowPlaying />
+      </body>
     </html>
   );
 }
