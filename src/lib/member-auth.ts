@@ -6,7 +6,7 @@ import { isAdmin } from '@/lib/admin-auth'
 const COOKIE = 'choir_member'
 const MAX_AGE = 60 * 60 * 24 * 30
 
-export type Member = { id: string; name: string; status: 'pending' | 'approved' }
+export type Member = { id: string; name: string; status: 'pending' | 'approved'; is_leader: boolean; handle: string | null; role: string | null }
 
 // "member." in the signed text keeps a member's cookie from ever passing as an admin's.
 function sign(payload: string) {
@@ -37,7 +37,7 @@ export async function currentMember(): Promise<Member | null> {
     if (!id || !exp || !sig || Number(exp) < Date.now()) return null
     const a = Buffer.from(sig), b = Buffer.from(sign(`${id}.${exp}`))
     if (a.length !== b.length || !timingSafeEqual(a, b)) return null
-    const rows = (await db`select id, name, status from members where id = ${id}`) as Member[]
+    const rows = (await db`select id, name, status, is_leader, handle, role from members where id = ${id}`) as Member[]
     return rows[0] ?? null
   } catch {
     return null

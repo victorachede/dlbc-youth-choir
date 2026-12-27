@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { getDb } from '@/lib/db'
 import { hashPassword, verifyPassword, isAdmin } from '@/lib/admin-auth'
-import { startMemberSession, endMemberSession } from '@/lib/member-auth'
+import { startMemberSession, endMemberSession, currentMember } from '@/lib/member-auth'
 import { BRANCHES, VOICES } from '@/lib/choir'
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -54,6 +54,40 @@ export async function memberSignOut() {
   redirect('/')
 }
 
+/** A marked leader writes their own entry for the About page. Only ever their own row. */
+export async function saveProfile(_prev: State, data: FormData): Promise<State> {
+  const me = await currentMember()
+  const db = getDb()
+  if (!me || !db || me.status !== 'approved' || !me.is_leader) return { error: 'Only choir leaders can do this.' }
+  const handle = String(data.get('handle') ?? '').trim().replace(/^@+/, '').replace(/\s+/g, '').slice(0, 30)
+  const role = String(data.get('role') ?? '').trim().slice(0, 60)
+  if (!role) return { error: 'Add your role.' }
+  await db`update members set handle = ${handle ? '@' + handle : null}, role = ${role} where id = ${me.id}`
+  revalidatePath('/about')
+  return { error: '' }
+}
+
+function refreshMembers() {
+  revalidatePath('/admin/members')
+  revalidatePath('/about')
+}
+
+export async function setLeader(id: string, leader: boolean) {
+  const db = getDb()
+  if (!(await isAdmin()) || !db) return
+  await db`update members set is_leader = ${leader} where id = ${id}`
+  refreshMembers()
+}
+
+/** For putting right what a leader typed. An empty role takes them off the About page. */
+export async function setRole(id: string, data: FormData) {
+  const db = getDb()
+  if (!(await isAdmin()) || !db) return
+  const role = String(data.get('role') ?? '').trim().slice(0, 60)
+  await db`update members set role = ${role || null} where id = ${id}`
+  refreshMembers()
+}
+
 export async function approveMember(id: string) {
   const db = getDb()
   if (!(await isAdmin()) || !db) return
@@ -65,5 +99,5 @@ export async function removeMember(id: string) {
   const db = getDb()
   if (!(await isAdmin()) || !db) return
   await db`delete from members where id = ${id}`
-  revalidatePath('/admin/members')
+  refreshMembers()
 }

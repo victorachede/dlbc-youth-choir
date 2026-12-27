@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Page, { card, ghost } from '@/components/Page'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { currentMember, canSeeMaterials } from '@/lib/member-auth'
 import { memberSignOut } from '@/app/members/actions'
@@ -82,7 +83,12 @@ export default async function MaterialsPage() {
           </ul>
         )}
       </section>
-      {member && <form action={memberSignOut} className="mt-14"><button className={ghost}>Sign out</button></form>}
+      {member && (
+        <div className="flex flex-wrap gap-3 mt-14">
+          <Link href="/members/me" className={ghost}>My profile</Link>
+          <form action={memberSignOut}><button className={ghost}>Sign out</button></form>
+        </div>
+      )}
     </Page>
   )
 }

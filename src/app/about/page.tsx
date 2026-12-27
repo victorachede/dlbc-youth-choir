@@ -5,6 +5,7 @@ import Reveal from '@/components/Reveal'
 import PhotoReveal from '@/components/PhotoReveal'
 import Image from 'next/image'
 import Link from 'next/link'
+import { getDb } from '@/lib/db'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { StarIcon, FavouriteIcon, UserGroupIcon, BookOpen01Icon, HandPrayerIcon, Plant01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons'
 
@@ -31,6 +32,26 @@ const LEADERS = [
   { initials: 'DA', name: 'David Agber', role: 'Music Director' },
 ]
 
+type Leader = { initials: string; name: string; role: string; handle?: string | null }
+
+/** Leaders who have signed up, been marked by the dashboard and written their role. */
+async function addedLeaders(): Promise<Leader[]> {
+  const db = getDb()
+  if (!db) return []
+  try {
+    const rows = (await db`select name, handle, role from members where is_leader and status = 'approved' and role is not null order by created_at`) as { name: string; handle: string | null; role: string }[]
+    const already = LEADERS.map((l) => l.name.toLowerCase())
+    return rows
+      .filter((r) => !already.includes(r.name.toLowerCase()))
+      .map((r) => ({ ...r, initials: r.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() }))
+  } catch (err) {
+    console.error('[about] leaders', err)
+    return []
+  }
+}
+
+export const revalidate = 60
+
 const heading = 'font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.4rem)]'
 const soft = 'font-accent italic font-normal text-white/55'
 
@@ -44,7 +65,8 @@ function Photo({ src, alt, shape }: { src: string; alt: string; shape: string })
   )
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const leaders: Leader[] = [...LEADERS, ...(await addedLeaders())]
   return (
     <>
       <Nav />
@@ -124,15 +146,15 @@ export default function AboutPage() {
           <section className="pt-24 sm:pt-32">
             <Reveal><h2 className={`${heading} mb-8`}>Our<br /><span className={soft}>leaders.</span></h2></Reveal>
             <ul className="flex flex-col gap-2.5">
-              {LEADERS.map((leader, i) => (
-                <li key={leader.name}>
-                  <Reveal delay={i * 0.06}>
+              {leaders.map((leader, i) => (
+                <li key={`${leader.name}-${i}`}>
+                  <Reveal delay={(i % 4) * 0.06}>
                     {/* TODO: replace initials with a real headshot once available */}
                     <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                       <span className="w-14 h-14 shrink-0 rounded-full bg-white/10 flex items-center justify-center font-display font-semibold">{leader.initials}</span>
                       <div>
                         <h3 className="font-display font-semibold text-[18px]">{leader.name}</h3>
-                        <p className="text-[14px] text-white/55">{leader.role}</p>
+                        <p className="text-[14px] text-white/55">{leader.role}{leader.handle ? ` · ${leader.handle}` : ''}</p>
                       </div>
                     </div>
                   </Reveal>
