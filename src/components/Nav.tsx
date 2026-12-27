@@ -63,7 +63,7 @@ export default function Nav() {
           <li>
             <Link
               href="/join"
-              className="text-[13px] font-medium tracking-wide bg-red text-white px-5 py-2.5 rounded-full hover:brightness-110 transition"
+              className="text-[13px] font-medium tracking-wide bg-ink text-[#0A0C11] px-5 py-2.5 rounded-full hover:brightness-90 transition"
             >
               Join the choir
             </Link>
@@ -105,7 +105,7 @@ export default function Nav() {
             <Link
               href="/join"
               onClick={() => setOpen(false)}
-              className="mt-10 self-start bg-red text-white text-[15px] font-medium px-7 py-3.5 rounded-full"
+              className="mt-10 self-start bg-ink text-[#0A0C11] text-[15px] font-medium px-7 py-3.5 rounded-full"
             >
               Join the choir
             </Link>

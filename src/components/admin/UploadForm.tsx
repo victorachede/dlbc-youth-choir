@@ -58,7 +58,7 @@ export default function UploadForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 bg-red text-white text-[13px] tracking-wide font-medium px-6 py-3 rounded-sm hover:brightness-110 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+        className="mt-1 bg-ink text-[#0A0C11] text-[13px] tracking-wide font-medium px-6 py-3 rounded-sm hover:brightness-90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {pending ? (
           <>

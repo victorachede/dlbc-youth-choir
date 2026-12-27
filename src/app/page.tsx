@@ -49,12 +49,6 @@ export default async function HomePage() {
           <HeroMedia slides={HERO_SLIDES} tone="dark" />
 
           <div className="relative z-10 w-full px-6 sm:px-10 pb-12 sm:pb-16 pt-40"><div className="max-w-6xl mx-auto">
-            <Reveal>
-              <p className={`${eyebrow} text-white/70 mb-6 flex items-center gap-3`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-red" />
-                Deeper Life Youth Choir · Makurdi
-              </p>
-            </Reveal>
             <Reveal delay={0.08}>
               <h1 className="font-display font-bold leading-[0.95] tracking-[-0.03em] text-[clamp(3.2rem,11vw,8.5rem)]">
                 Voices<br />
@@ -67,7 +61,7 @@ export default async function HomePage() {
                   One choir. One Spirit. One sound that moves heaven.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Link href="/join" className="bg-red text-white text-[14px] font-medium px-7 py-3.5 rounded-full hover:brightness-110 transition">
+                  <Link href="/join" className="bg-ink text-[#0A0C11] text-[14px] font-medium px-7 py-3.5 rounded-full hover:brightness-90 transition">
                     Join the choir
                   </Link>
                   <Link href="/music" className="border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
@@ -192,7 +186,7 @@ export default async function HomePage() {
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
-                <Link href="/join" className="inline-block mt-10 bg-red text-white text-[14px] font-medium px-7 py-3.5 rounded-full hover:brightness-110 transition-colors">
+                <Link href="/join" className="inline-block mt-10 bg-ink text-[#0A0C11] text-[14px] font-medium px-7 py-3.5 rounded-full hover:brightness-90 transition-colors">
                   See how to join
                 </Link>
               </Reveal>
@@ -292,7 +286,7 @@ export default async function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={0.15}>
-              <Link href="/join" className="inline-block mt-10 bg-red text-white text-[15px] font-medium px-9 py-4 rounded-full hover:brightness-110 transition">
+              <Link href="/join" className="inline-block mt-10 bg-ink text-[#0A0C11] text-[15px] font-medium px-9 py-4 rounded-full hover:brightness-90 transition">
                 Submit application
               </Link>
             </Reveal>

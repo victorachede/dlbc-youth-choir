@@ -137,7 +137,7 @@ export default function JoinForm() {
                         onClick={() => { setForm({ ...form, branch: b }); setBranchError(false) }}
                         className={`px-4 py-2.5 rounded-full text-[13px] border transition-colors ${
                           active
-                            ? 'bg-red border-red text-white'
+                            ? 'bg-ink border-ink text-[#0A0C11]'
                             : 'bg-surface border-border text-ink-muted hover:border-blue-dim'
                         }`}
                       >
@@ -165,7 +165,7 @@ export default function JoinForm() {
                         onClick={() => { setForm({ ...form, voicePart: v }); setVoicePartError(false) }}
                         className={`px-4 py-2.5 rounded-full text-[13px] border transition-colors ${
                           active
-                            ? 'bg-red border-red text-white'
+                            ? 'bg-ink border-ink text-[#0A0C11]'
                             : 'bg-surface border-border text-ink-muted hover:border-blue-dim'
                         }`}
                       >
@@ -202,7 +202,7 @@ export default function JoinForm() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2 bg-red text-white text-[13px] tracking-wide font-medium px-6 py-3.5 rounded-sm hover:brightness-110 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                className="mt-2 bg-ink text-[#0A0C11] text-[13px] tracking-wide font-medium px-6 py-3.5 rounded-sm hover:brightness-90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>

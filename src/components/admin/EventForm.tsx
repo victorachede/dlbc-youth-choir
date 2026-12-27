@@ -17,7 +17,7 @@ export default function EventForm() {
         <input name="when" type="datetime-local" required className={`${input} [color-scheme:dark]`} />
       </div>
       {state?.error && <p className="text-[13px] text-red">{state.error}</p>}
-      <button disabled={pending} className="bg-red text-white text-[13px] font-medium px-6 py-3 rounded-sm hover:brightness-110 disabled:opacity-60">
+      <button disabled={pending} className="bg-ink text-[#0A0C11] text-[13px] font-medium px-6 py-3 rounded-sm hover:brightness-90 disabled:opacity-60">
         {pending ? 'Adding...' : 'Add event'}
       </button>
     </form>
