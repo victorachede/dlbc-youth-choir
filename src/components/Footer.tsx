@@ -17,7 +17,7 @@ const LINKS = [
 // Icons are wired up and ready — only the links themselves are placeholder.
 const SOCIALS = [
   { label: 'YouTube', href: '#', Icon: SiYoutube },
-  { label: 'Discord', href: '#', Icon: SiDiscord },
+  { label: 'Discord', href: 'https://discord.gg/jrwhK9ngRe', Icon: SiDiscord },
   { label: 'Spotify', href: '#', Icon: SiSpotify },
   { label: 'Apple Music', href: '#', Icon: SiApplemusic },
   { label: 'Facebook', href: '#', Icon: SiFacebook },
