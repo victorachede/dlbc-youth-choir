@@ -5,6 +5,7 @@ import { upload } from '@vercel/blob/client'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Loading03Icon, Upload04Icon } from '@hugeicons/core-free-icons'
 import { saveMaterial } from '@/app/admin/actions'
+import { sheetPreview } from '@/lib/sheet-preview'
 import { MAX_UPLOAD } from '@/lib/uploads'
 
 export default function UploadForm() {
@@ -33,7 +34,10 @@ export default function UploadForm() {
         multipart: file.size > 5 * 1024 * 1024,
         onUploadProgress: (p) => setPercent(Math.round(p.percentage)),
       })
+      // A picture is a nice extra: if it cannot be made, the file still goes up.
+      const preview = file.type === 'application/pdf' ? await sheetPreview(file).catch(() => undefined) : undefined
       const saved = await saveMaterial({
+        preview,
         title: String(data.get('title') ?? ''),
         category: String(data.get('category') ?? ''),
         filename: file.name,
