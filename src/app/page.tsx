@@ -1,6 +1,6 @@
 import { getUpcomingEvents, eventParts } from '@/lib/db'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, GuitarIcon, MusicNote01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, GuitarIcon, MusicNote01Icon, PlayIcon } from '@hugeicons/core-free-icons'
 import Link from 'next/link'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
@@ -191,38 +191,51 @@ export default async function HomePage() {
         </section>
 
         {/* ── MUSIC ── */}
-        <section className="py-24 sm:py-36 px-6 sm:px-10">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-14">
-              <div>
-                <Reveal><p className={`${eyebrow} text-red mb-5`}>Our sound</p></Reveal>
-                <Reveal delay={0.05}>
-                  <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.2rem,5vw,3.8rem)]">Latest releases</h2>
-                </Reveal>
-              </div>
-              <Reveal delay={0.1}>
-                <Link href="/music" className="text-[14px] text-white border-b border-white/30 pb-1 hover:border-white transition-colors self-start sm:self-auto">
-                  Hear more <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
-                </Link>
-              </Reveal>
-            </div>
-            <ol className="border-t border-white/10">
-              {TRACKS.map((t, i) => (
+        <section className="py-20 sm:py-32 px-6 sm:px-10">
+          <div className="max-w-3xl mx-auto">
+            <Reveal>
+              <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.4rem)] mb-8 sm:mb-12">
+                Hear us<br /><span className="font-accent italic font-normal text-white/55">worship.</span>
+              </h2>
+            </Reveal>
+            {/* TODO: wire up real audio src once recordings are available */}
+            <Reveal delay={0.05}>
+              <Link href="/music" className="group relative block aspect-[4/5] sm:aspect-[16/9] rounded-3xl overflow-hidden ring-1 ring-white/10">
+                <Image src="/photos/duet-mics.jpg" alt="" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C11] via-[#0A0C11]/20 to-transparent" />
+                <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 flex items-end justify-between gap-4">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-bold text-[26px] sm:text-[34px] leading-tight">{TRACKS[0].title}</h3>
+                    <p className="text-[14px] text-white/65 mt-1">{TRACKS[0].meta}</p>
+                  </div>
+                  <span className="w-14 h-14 shrink-0 rounded-full bg-ink text-[#0A0C11] flex items-center justify-center">
+                    <HugeiconsIcon icon={PlayIcon} size={22} fill="currentColor" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+            <ol className="mt-3 flex flex-col gap-2.5">
+              {TRACKS.slice(1).map((t, i) => (
                 <Reveal key={t.title} delay={i * 0.06}>
-                  <li className="group flex items-center gap-5 sm:gap-8 py-6 sm:py-7 border-b border-white/10 hover:bg-white/[0.03] transition-colors px-1 sm:px-3">
-                    <span className="font-display text-[15px] text-white/35 w-6 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-display text-[clamp(1.2rem,2.6vw,1.7rem)] leading-tight truncate">{t.title}</h3>
-                      <p className="text-[13px] text-white/45 mt-1">{t.meta}</p>
-                    </div>
-                    {/* TODO: wire up real audio src once recordings are available */}
-                    <Link href="/music" aria-label={`Open ${t.title}`} className="w-12 h-12 shrink-0 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-[#0A0C11] transition-colors">
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11L12.5 7z" /></svg>
+                  <li>
+                    <Link href="/music" className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-colors p-4">
+                      <span className="w-11 h-11 shrink-0 rounded-full bg-white/10 group-hover:bg-ink group-hover:text-[#0A0C11] flex items-center justify-center transition-colors">
+                        <HugeiconsIcon icon={PlayIcon} size={16} fill="currentColor" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-display font-medium text-[17px] leading-snug truncate">{t.title}</span>
+                        <span className="block text-[13px] text-white/50 mt-0.5">{t.meta}</span>
+                      </span>
                     </Link>
                   </li>
                 </Reveal>
               ))}
             </ol>
+            <Reveal delay={0.1}>
+              <Link href="/music" className="inline-flex items-center gap-2 mt-8 border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
+                Hear more <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
+              </Link>
+            </Reveal>
           </div>
         </section>
 
