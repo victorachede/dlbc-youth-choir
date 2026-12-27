@@ -8,7 +8,7 @@ import { createFirstAdmin } from '../actions'
 export default function SetupForm() {
   const [state, action, pending] = useActionState(createFirstAdmin, undefined)
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form noValidate action={action} className="flex flex-col gap-5">
       <AuthField label="Setup code" icon={Key01Icon} required name="code" autoComplete="off" />
       <AuthField label="Your email" icon={Mail01Icon} required type="email" name="email" autoComplete="email" />
       <AuthField label="Password (10+ characters)" icon={LockPasswordIcon} required type="password" name="password" autoComplete="new-password" />

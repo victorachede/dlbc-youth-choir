@@ -70,7 +70,7 @@ export default function JoinForm({ branchFromUrl }: { branchFromUrl?: string }) 
   return (
     <Page first="Add your" second="voice." note="Trained or untrained, every voice is welcome. What matters is a heart for worship.">
           <Reveal delay={0.15}>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
               <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <div>
                 <label className="block text-[13px] text-white/60 mb-2">Full Name</label>

@@ -52,7 +52,6 @@ export default function Footer() {
                 <a
                   href={href}
                   aria-label={label}
-                  title={label}
                   className="w-10 h-10 flex items-center justify-center rounded-full border border-white/15 text-white/60 hover:text-white hover:border-white/50 transition-colors"
                 >
                   <Icon size={16} />

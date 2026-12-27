@@ -10,7 +10,7 @@ export default function LoginForm() {
   const [state, formAction, pending] = useActionState(signIn, undefined)
 
   return (
-    <form action={formAction} className="flex flex-col gap-5">
+    <form noValidate action={formAction} className="flex flex-col gap-5">
       <AuthField label="Email" icon={Mail01Icon} required type="email" name="email" autoComplete="email" placeholder="you@example.com" />
       <AuthField label="Password" icon={LockPasswordIcon} required type="password" name="password" autoComplete="current-password" placeholder="Your password" />
 

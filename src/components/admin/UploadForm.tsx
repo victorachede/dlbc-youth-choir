@@ -11,12 +11,15 @@ export default function UploadForm() {
   const [busy, setBusy] = useState(false)
   const [percent, setPercent] = useState(0)
   const [error, setError] = useState('')
+  const [chosen, setChosen] = useState('')
 
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
     const file = data.get('file') as File
+    if (!String(data.get('title') ?? '').trim()) return setError('Give it a title.')
+    if (!file?.size) return setError('Choose a file.')
     if (file.size > MAX_UPLOAD) return setError('File is too big. The limit is 50 MB.')
     setError('')
     setPercent(0)
@@ -36,7 +39,7 @@ export default function UploadForm() {
         url: blob.url,
       })
       if (saved.error) setError(saved.error)
-      else form.reset()
+      else { form.reset(); setChosen('') }
     } catch {
       setError('The upload did not finish. Check your connection and try again.')
     } finally {
@@ -45,7 +48,7 @@ export default function UploadForm() {
   }
 
   return (
-    <form onSubmit={send} className="flex flex-col gap-4 border border-border rounded-2xl p-6 bg-surface">
+    <form noValidate onSubmit={send} className="flex flex-col gap-4 border border-border rounded-2xl p-6 bg-surface">
       <div>
         <label className="block text-[12px] tracking-wide text-ink-muted mb-2">Title</label>
         <input
@@ -75,14 +78,13 @@ export default function UploadForm() {
       </div>
 
       <div>
-        <label className="block text-[12px] tracking-wide text-ink-muted mb-2">File (PDF or audio, up to 50 MB)</label>
-        <input
-          required
-          type="file"
-          name="file"
-          accept="audio/*,application/pdf"
-          className="w-full text-[13px] text-ink-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border file:border-border file:bg-surface file:text-[12px] file:text-ink"
-        />
+        <p className="text-[12px] tracking-wide text-ink-muted mb-2">File (PDF or audio, up to 50 MB)</p>
+        {/* The real file field is hidden; this row opens it. */}
+        <label className="flex items-center gap-3 rounded-2xl border border-border px-4 py-3 cursor-pointer focus-within:border-blue">
+          <input type="file" name="file" accept="audio/*,application/pdf" className="sr-only" onChange={(e) => setChosen(e.target.files?.[0]?.name ?? '')} />
+          <span className="shrink-0 rounded-full bg-ink text-[#0A0C11] text-[13px] px-4 py-2">Choose file</span>
+          <span className="min-w-0 truncate text-[13px] text-ink-muted">{chosen || 'Nothing chosen'}</span>
+        </label>
       </div>
 
       {error && <p className="text-[13px] text-red">{error}</p>}

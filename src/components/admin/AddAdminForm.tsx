@@ -10,7 +10,7 @@ export default function AddAdminForm() {
   const ref = useRef<HTMLFormElement>(null)
   useEffect(() => { if (state && !state.error) ref.current?.reset() }, [state])
   return (
-    <form ref={ref} action={action} className="flex flex-col gap-4 border border-border rounded-2xl p-6 bg-surface">
+    <form noValidate ref={ref} action={action} className="flex flex-col gap-4 border border-border rounded-2xl p-6 bg-surface">
       <input required type="email" name="email" placeholder="Leader's email" className={input} />
       <input required type="password" name="password" placeholder="Password (10+ characters)" autoComplete="new-password" className={input} />
       {state?.error && <p className="text-[13px] text-red">{state.error}</p>}

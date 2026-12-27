@@ -1,20 +1,14 @@
 'use client'
 
-import { useTransition } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Delete02Icon } from '@hugeicons/core-free-icons'
+import ConfirmAction from '@/components/ConfirmAction'
 import { deleteEvent } from '@/app/admin/actions'
 
 export default function DeleteEventButton({ id }: { id: string }) {
-  const [pending, start] = useTransition()
   return (
-    <button
-      aria-label="Delete event"
-      disabled={pending}
-      onClick={() => { if (confirm('Delete this event?')) start(() => deleteEvent(id)) }}
-      className="text-ink-dim hover:text-red transition-colors disabled:opacity-50 shrink-0"
-    >
+    <ConfirmAction label="Delete event" ask="Delete this event?" yes="Delete" action={() => deleteEvent(id)} className="text-ink-dim hover:text-red transition-colors shrink-0 p-1">
       <HugeiconsIcon icon={Delete02Icon} size={15} />
-    </button>
+    </ConfirmAction>
   )
 }

@@ -3,6 +3,7 @@ import Page, { card, ghost } from '@/components/Page'
 import { redirect } from 'next/navigation'
 import { currentMember, canSeeMaterials } from '@/lib/member-auth'
 import { memberSignOut } from '@/app/members/actions'
+import AudioPlayer from '@/components/AudioPlayer'
 import { getDb } from '@/lib/db'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { File02Icon, MusicNote01Icon, Download04Icon } from '@hugeicons/core-free-icons'
@@ -74,8 +75,7 @@ export default async function MaterialsPage() {
             {audioTracks.map((m) => (
               <li key={m.id} className={`${card} p-5`}>
                 <p className="text-[16px] mb-3">{m.title}</p>
-                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                <audio controls preload="none" src={m.file_url} className="w-full h-10 [color-scheme:dark]" />
+                <AudioPlayer src={m.file_url} title={m.title} />
               </li>
             ))}
           </ul>

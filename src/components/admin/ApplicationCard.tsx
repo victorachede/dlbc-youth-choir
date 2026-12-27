@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Delete02Icon, CallIcon, Mail01Icon } from '@hugeicons/core-free-icons'
+import ConfirmAction from '@/components/ConfirmAction'
 import { setApplicationStatus, saveApplicationNote, deleteApplication } from '@/app/admin/actions'
 import type { Application } from '@/lib/db'
 
@@ -27,13 +28,9 @@ export default function ApplicationCard({ a }: { a: Application }) {
           <p className="font-display text-[17px] text-ink">{a.name}</p>
           <p className="text-[12px] text-ink-dim mt-0.5">{a.branch} · {a.voice_part} · {when}</p>
         </div>
-        <button
-          aria-label="Delete application"
-          className="text-ink-dim hover:text-red transition-colors shrink-0"
-          onClick={() => { if (confirm(`Delete ${a.name}'s application? This cannot be undone.`)) start(() => deleteApplication(a.id)) }}
-        >
+        <ConfirmAction label="Delete application" ask={`Delete ${a.name}'s application?`} yes="Delete" action={() => deleteApplication(a.id)} className="text-ink-dim hover:text-red transition-colors shrink-0 p-1">
           <HugeiconsIcon icon={Delete02Icon} size={15} />
-        </button>
+        </ConfirmAction>
       </div>
 
       <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-[13px]">
