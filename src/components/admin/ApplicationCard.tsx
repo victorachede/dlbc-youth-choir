@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { Trash2, Phone, Mail } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Delete02Icon, CallIcon, Mail01Icon } from '@hugeicons/core-free-icons'
 import { setApplicationStatus, saveApplicationNote, deleteApplication } from '@/app/admin/actions'
 import type { Application } from '@/lib/db'
 
@@ -31,14 +32,14 @@ export default function ApplicationCard({ a }: { a: Application }) {
           className="text-ink-dim hover:text-red transition-colors shrink-0"
           onClick={() => { if (confirm(`Delete ${a.name}'s application? This cannot be undone.`)) start(() => deleteApplication(a.id)) }}
         >
-          <Trash2 size={15} />
+          <HugeiconsIcon icon={Delete02Icon} size={15} />
         </button>
       </div>
 
       <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-[13px]">
-        <a href={`tel:${a.phone}`} className="inline-flex items-center gap-1.5 text-blue"><Phone size={12} /> {a.phone}</a>
+        <a href={`tel:${a.phone}`} className="inline-flex items-center gap-1.5 text-blue"><HugeiconsIcon icon={CallIcon} size={12} /> {a.phone}</a>
         <a href={`https://wa.me/${a.phone.replace(/\D/g, '').replace(/^0/, '234')}`} target="_blank" rel="noreferrer" className="text-blue">WhatsApp</a>
-        {a.email && <a href={`mailto:${a.email}`} className="inline-flex items-center gap-1.5 text-blue"><Mail size={12} /> {a.email}</a>}
+        {a.email && <a href={`mailto:${a.email}`} className="inline-flex items-center gap-1.5 text-blue"><HugeiconsIcon icon={Mail01Icon} size={12} /> {a.email}</a>}
       </div>
 
       {(a.experience || a.message) && (

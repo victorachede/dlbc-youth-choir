@@ -3,7 +3,8 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
 import { getDb } from '@/lib/db'
-import { FileText, Music, Download } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { File02Icon, MusicNote01Icon, Download04Icon } from '@hugeicons/core-free-icons'
 
 export const metadata: Metadata = {
   title: 'Materials',
@@ -52,7 +53,7 @@ export default async function MaterialsPage() {
 
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-6">
-              <FileText size={16} className="text-blue" />
+              <HugeiconsIcon icon={File02Icon} size={16} className="text-blue" />
               <h2 className="font-display text-[15px] text-ink">Sheet Music</h2>
             </div>
             {sheetMusic.length === 0 ? (
@@ -68,7 +69,7 @@ export default async function MaterialsPage() {
                       className="flex items-center gap-4 border border-border rounded-sm px-5 py-4 hover:border-blue-dim transition-colors group"
                     >
                       <span className="flex-1 text-[14px] text-ink">{m.title}</span>
-                      <Download size={14} className="text-ink-dim group-hover:text-blue transition-colors shrink-0" />
+                      <HugeiconsIcon icon={Download04Icon} size={14} className="text-ink-dim group-hover:text-blue transition-colors shrink-0" />
                     </a>
                   </Reveal>
                 ))}
@@ -78,7 +79,7 @@ export default async function MaterialsPage() {
 
           <section>
             <div className="flex items-center gap-3 mb-6">
-              <Music size={16} className="text-blue" />
+              <HugeiconsIcon icon={MusicNote01Icon} size={16} className="text-blue" />
               <h2 className="font-display text-[15px] text-ink">Practice Audio</h2>
             </div>
             {audioTracks.length === 0 ? (

@@ -1,7 +1,8 @@
 'use client'
 
 import { useActionState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Loading03Icon } from '@hugeicons/core-free-icons'
 import { signIn } from '../actions'
 
 export default function LoginForm() {
@@ -39,7 +40,7 @@ export default function LoginForm() {
       >
         {pending ? (
           <>
-            <Loader2 size={14} className="animate-spin" /> Signing in...
+            <HugeiconsIcon icon={Loading03Icon} size={14} className="animate-spin" /> Signing in...
           </>
         ) : (
           'Sign In'

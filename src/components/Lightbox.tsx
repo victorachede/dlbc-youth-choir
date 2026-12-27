@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
-import { X, ChevronLeft, ChevronRight, Download, Share2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, ArrowLeft01Icon, ArrowRight01Icon, Download04Icon, Share08Icon } from '@hugeicons/core-free-icons'
 
 export interface LightboxPhoto {
   src: string
@@ -87,7 +88,7 @@ export default function Lightbox({
         aria-label="Close"
         className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
       >
-        <X size={18} />
+        <HugeiconsIcon icon={Cancel01Icon} size={18} />
       </button>
 
       <button
@@ -95,14 +96,14 @@ export default function Lightbox({
         aria-label="Previous photo"
         className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
       >
-        <ChevronLeft size={20} />
+        <HugeiconsIcon icon={ArrowLeft01Icon} size={20} />
       </button>
       <button
         onClick={(e) => { e.stopPropagation(); goTo(1) }}
         aria-label="Next photo"
         className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
       >
-        <ChevronRight size={20} />
+        <HugeiconsIcon icon={ArrowRight01Icon} size={20} />
       </button>
 
       <div
@@ -131,14 +132,14 @@ export default function Lightbox({
               aria-label="Download photo"
               className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <Download size={15} />
+              <HugeiconsIcon icon={Download04Icon} size={15} />
             </a>
             <button
               onClick={(e) => { e.stopPropagation(); handleShare() }}
               aria-label="Share photo"
               className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <Share2 size={15} />
+              <HugeiconsIcon icon={Share08Icon} size={15} />
             </button>
           </div>
         </div>

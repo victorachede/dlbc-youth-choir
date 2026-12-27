@@ -1,7 +1,8 @@
 'use client'
 
 import { useTransition } from 'react'
-import { Trash2, Loader2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Delete02Icon, Loading03Icon } from '@hugeicons/core-free-icons'
 import { deleteMaterial } from '@/app/admin/actions'
 
 export default function DeleteButton({ id }: { id: string }) {
@@ -17,7 +18,7 @@ export default function DeleteButton({ id }: { id: string }) {
       aria-label="Delete material"
       className="text-ink-dim hover:text-red transition-colors disabled:opacity-50 shrink-0"
     >
-      {pending ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
+      {pending ? <HugeiconsIcon icon={Loading03Icon} size={15} className="animate-spin" /> : <HugeiconsIcon icon={Delete02Icon} size={15} />}
     </button>
   )
 }

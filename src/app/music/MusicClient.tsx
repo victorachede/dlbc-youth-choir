@@ -4,7 +4,8 @@ import { useState } from 'react'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
-import { Play, Pause } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { PlayIcon, PauseIcon } from '@hugeicons/core-free-icons'
 
 // TODO: wire up real audio src + cover art once recordings are available
 const TRACKS = [
@@ -77,9 +78,9 @@ export default function MusicClient() {
                 >
                   <div className="w-11 h-11 rounded-full border border-blue/40 flex items-center justify-center shrink-0 group-hover:bg-blue-faint transition-colors">
                     {playing === i ? (
-                      <Pause size={14} className="text-blue" fill="currentColor" />
+                      <HugeiconsIcon icon={PauseIcon} size={14} className="text-blue" fill="currentColor" />
                     ) : (
-                      <Play size={14} className="text-blue" fill="currentColor" />
+                      <HugeiconsIcon icon={PlayIcon} size={14} className="text-blue" fill="currentColor" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">

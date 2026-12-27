@@ -1,4 +1,6 @@
 import { getUpcomingEvents, eventParts } from '@/lib/db'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight02Icon, GuitarIcon, MusicNote01Icon } from '@hugeicons/core-free-icons'
 import Link from 'next/link'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
@@ -19,11 +21,11 @@ const HERO_SLIDES: HeroSlide[] = [
 const WORDS = ['Worship', 'Discipleship', 'Excellence', 'Family', 'Praise', 'Grace']
 
 const BAND = [
-  { src: '/photos/string-orchestra.jpg', label: 'Strings', cls: 'col-span-2 sm:row-span-2 aspect-[16/10] sm:aspect-auto' },
-  { src: '/photos/sax-solo.jpg', label: 'Saxophone', cls: 'aspect-[4/3]' },
-  { src: '/photos/brass-trio.jpg', label: 'Brass', cls: 'aspect-[4/3]' },
-  { src: '/photos/woodwind-group.jpg', label: 'Woodwind', cls: 'aspect-[4/3]' },
-  { src: '/photos/keyboard-trio.jpg', label: 'Keys', cls: 'aspect-[4/3]' },
+  { src: '/photos/string-orchestra.jpg', label: 'Strings', icon: GuitarIcon, cls: 'col-span-2 sm:row-span-2 aspect-[16/10] sm:aspect-auto' },
+  { src: '/photos/sax-solo.jpg', label: 'Saxophone', icon: MusicNote01Icon, cls: 'aspect-square sm:aspect-[4/3]' },
+  { src: '/photos/brass-trio.jpg', label: 'Brass', icon: MusicNote01Icon, cls: 'aspect-square sm:aspect-[4/3]' },
+  { src: '/photos/woodwind-group.jpg', label: 'Woodwind', icon: MusicNote01Icon, cls: 'aspect-square sm:aspect-[4/3]' },
+  { src: '/photos/keyboard-trio.jpg', label: 'Keys', icon: MusicNote01Icon, cls: 'aspect-square sm:aspect-[4/3]' },
 ]
 
 const TRACKS = [
@@ -115,7 +117,7 @@ export default async function HomePage() {
               </Reveal>
               <Reveal delay={0.2}>
                 <Link href="/about" className="inline-flex items-center gap-2 mt-8 border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
-                  Read our story <span aria-hidden="true">→</span>
+                  Read our story <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
                 </Link>
               </Reveal>
             </div>
@@ -129,34 +131,31 @@ export default async function HomePage() {
         </section>
 
         {/* ── THE BAND ── */}
-        <section className="pb-24 sm:pb-36 px-6 sm:px-10">
+        <section className="pb-20 sm:pb-32 px-6 sm:px-10">
           <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-14">
-              <div>
-                <Reveal><p className={`${eyebrow} text-red mb-5`}>The band</p></Reveal>
-                <Reveal delay={0.05}>
-                  <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.2rem,5vw,3.8rem)]">
-                    Every instrument,<br /><span className="font-accent italic font-normal text-white/55">one offering.</span>
-                  </h2>
-                </Reveal>
-              </div>
-              <Reveal delay={0.1}>
-                <Link href="/gallery" className="text-[14px] text-white border-b border-white/30 pb-1 hover:border-white transition-colors self-start sm:self-auto">
-                  Full gallery <span aria-hidden="true">→</span>
-                </Link>
-              </Reveal>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <Reveal>
+              <h2 className="font-display font-semibold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.4rem)] mb-8 sm:mb-12">
+                Every instrument,<br /><span className="font-accent italic font-normal text-white/55">one offering.</span>
+              </h2>
+            </Reveal>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
               {BAND.map((b, i) => (
                 <Reveal key={b.src} delay={i * 0.05} className={`${b.cls}`}>
-                  <div className="relative h-full w-full min-h-[10rem] rounded-2xl overflow-hidden ring-1 ring-white/10 group">
+                  <div className="relative h-full w-full rounded-2xl overflow-hidden ring-1 ring-white/10 group">
                     <Image src={b.src} alt={b.label} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-transparent to-transparent" />
-                    <span className="absolute left-4 bottom-3.5 font-accent italic text-[18px] sm:text-[20px]">{b.label}</span>
+                    <span className="absolute left-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#0A0C11]/75 backdrop-blur px-3 py-1.5 text-[13px] font-medium">
+                      <HugeiconsIcon icon={b.icon} size={15} />
+                      {b.label}
+                    </span>
                   </div>
                 </Reveal>
               ))}
             </div>
+            <Reveal delay={0.1}>
+              <Link href="/gallery" className="inline-flex items-center gap-2 mt-8 border border-white/30 text-white text-[14px] px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">
+                Full gallery <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
+              </Link>
+            </Reveal>
           </div>
         </section>
 
@@ -203,7 +202,7 @@ export default async function HomePage() {
               </div>
               <Reveal delay={0.1}>
                 <Link href="/music" className="text-[14px] text-white border-b border-white/30 pb-1 hover:border-white transition-colors self-start sm:self-auto">
-                  Hear more <span aria-hidden="true">→</span>
+                  Hear more <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
                 </Link>
               </Reveal>
             </div>
@@ -239,7 +238,7 @@ export default async function HomePage() {
               </div>
               <Reveal delay={0.1}>
                 <Link href="/events" className="text-[14px] text-white border-b border-white/30 pb-1 hover:border-white transition-colors self-start sm:self-auto">
-                  See all events <span aria-hidden="true">→</span>
+                  See all events <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
                 </Link>
               </Reveal>
             </div>

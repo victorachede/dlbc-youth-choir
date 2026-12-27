@@ -1,7 +1,8 @@
 'use client'
 
 import { useActionState, useEffect, useRef } from 'react'
-import { Loader2, Upload } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Loading03Icon, Upload04Icon } from '@hugeicons/core-free-icons'
 import { uploadMaterial } from '@/app/admin/actions'
 
 export default function UploadForm() {
@@ -62,11 +63,11 @@ export default function UploadForm() {
       >
         {pending ? (
           <>
-            <Loader2 size={14} className="animate-spin" /> Uploading...
+            <HugeiconsIcon icon={Loading03Icon} size={14} className="animate-spin" /> Uploading...
           </>
         ) : (
           <>
-            <Upload size={14} /> Upload Material
+            <HugeiconsIcon icon={Upload04Icon} size={14} /> Upload Material
           </>
         )}
       </button>

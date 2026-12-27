@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
-import { Radio } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { LiveStreaming02Icon } from '@hugeicons/core-free-icons'
 import { SiFacebook } from 'react-icons/si'
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function LivePage() {
         <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 px-6 text-center">
           <Reveal>
             <p className="font-display text-[11px] tracking-[0.28em] uppercase text-blue mb-4 flex items-center justify-center gap-2">
-              <Radio size={13} /> Live
+              <HugeiconsIcon icon={LiveStreaming02Icon} size={13} /> Live
             </p>
           </Reveal>
           <Reveal delay={0.05}>

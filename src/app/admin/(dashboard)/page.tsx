@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { getDb, type Application } from '@/lib/db'
 import ApplicationCard from '@/components/admin/ApplicationCard'
-import { Download } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Download04Icon } from '@hugeicons/core-free-icons'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,7 +29,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
           <h1 className="font-display font-bold text-3xl text-ink">{all.length} {all.length === 1 ? 'person has' : 'people have'} applied</h1>
         </div>
         <a href="/admin/applications/export" className="inline-flex items-center gap-2 text-[13px] text-blue border border-border rounded-full px-4 py-2 hover:border-blue-dim">
-          <Download size={13} /> CSV
+          <HugeiconsIcon icon={Download04Icon} size={13} /> CSV
         </a>
       </div>
 

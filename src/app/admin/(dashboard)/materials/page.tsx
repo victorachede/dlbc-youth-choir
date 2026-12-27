@@ -1,7 +1,8 @@
 import { getDb } from '@/lib/db'
 import UploadForm from '@/components/admin/UploadForm'
 import DeleteButton from '@/components/admin/DeleteButton'
-import { FileAudio, FileText } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { FileMusicIcon, File02Icon } from '@hugeicons/core-free-icons'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,9 +30,9 @@ export default async function AdminDashboardPage() {
             <div key={m.id} className="flex items-center gap-4 border border-border rounded-sm px-4 py-3 bg-surface">
               <div className="w-9 h-9 rounded-full border border-blue/30 flex items-center justify-center shrink-0">
                 {m.category === 'audio' ? (
-                  <FileAudio size={14} className="text-blue" />
+                  <HugeiconsIcon icon={FileMusicIcon} size={14} className="text-blue" />
                 ) : (
-                  <FileText size={14} className="text-blue" />
+                  <HugeiconsIcon icon={File02Icon} size={14} className="text-blue" />
                 )}
               </div>
               <div className="flex-1 min-w-0">

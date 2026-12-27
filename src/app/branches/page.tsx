@@ -3,7 +3,8 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
-import { MapPin, ArrowRight } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Location01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons'
 
 export const metadata: Metadata = {
   title: 'Branches',
@@ -46,7 +47,7 @@ export default function BranchesPage() {
               <Reveal key={branch.name} delay={i * 0.05}>
                 <div className="border border-border rounded-sm p-7 h-full flex flex-col hover:border-blue-dim transition-colors">
                   <div className="w-11 h-11 rounded-full border border-blue/30 flex items-center justify-center mb-5">
-                    <MapPin size={16} className="text-blue" />
+                    <HugeiconsIcon icon={Location01Icon} size={16} className="text-blue" />
                   </div>
                   <span className="text-[10px] tracking-[0.2em] uppercase text-blue mb-1.5">{branch.tag}</span>
                   <h2 className="font-display text-xl text-ink mb-1">{branch.name}</h2>
@@ -56,7 +57,7 @@ export default function BranchesPage() {
                     className="mt-auto inline-flex items-center gap-1.5 text-[13px] text-blue group"
                   >
                     Join this branch
-                    <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                    <HugeiconsIcon icon={ArrowRight02Icon} size={13} className="group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </Reveal>

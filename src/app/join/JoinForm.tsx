@@ -5,7 +5,8 @@ import { useSearchParams } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
-import { Check, Loader2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Tick02Icon, Loading03Icon } from '@hugeicons/core-free-icons'
 import { submitApplication } from './actions'
 
 const VOICE_PARTS = ['Soprano', 'Alto', 'Tenor', 'Bass', 'Not sure yet']
@@ -53,7 +54,7 @@ export default function JoinForm() {
           <Reveal>
             <div className="text-center max-w-md">
               <div className="w-14 h-14 rounded-full border border-blue/40 flex items-center justify-center mx-auto mb-6">
-                <Check size={22} className="text-blue" />
+                <HugeiconsIcon icon={Tick02Icon} size={22} className="text-blue" />
               </div>
               <h1 className="font-display text-2xl text-ink mb-3">Application Received</h1>
               <p className="text-ink-muted text-[15px] leading-relaxed">
@@ -206,7 +207,7 @@ export default function JoinForm() {
               >
                 {submitting ? (
                   <>
-                    <Loader2 size={14} className="animate-spin" /> Submitting...
+                    <HugeiconsIcon icon={Loading03Icon} size={14} className="animate-spin" /> Submitting...
                   </>
                 ) : (
                   'Submit Application'
